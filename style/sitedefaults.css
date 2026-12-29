@@ -1,0 +1,98 @@
+/* Cursos em destaque: a imagem já traz o nome do curso, então o texto fica transparente.
+   Cursos sem imagem continuam mostrando o nome. */
+.promoted-courses {
+    text-align: center;
+}
+.promoted-courses .promatedcourse-slider .slider-item .course-box:before,
+.promoted-courses .promatedcourse-slider .slider-item .course-box .thumb:before {
+    background: transparent;
+}
+.promoted-courses .promatedcourse-slider .slider-item .course-box .thumb img {
+    object-fit: contain;
+}
+.promoted-courses .promatedcourse-slider .slider-item .course-box:not(:has(img[src*="no-image"])) .info h5 {
+    font-size: 60px;
+}
+.promoted-courses .promatedcourse-slider .slider-item .course-box:not(:has(img[src*="no-image"])) .info a {
+    color: transparent;
+}
+.promoted-courses .promatedcourse-slider .slider-item .course-box:has(img[src*="no-image"]) .info a {
+    color: #22386f;
+}
+
+/* Recursos do site */
+.site-features.icon-block .custom-site-expo .sitebox .site-feature-body {
+    text-align: center;
+}
+
+/* Carrossel */
+.homepage-carousel > div .homecarousel-slide-item .slide-item .slide-main-background {
+    padding-bottom: 40px;
+}
+.homepage-carousel > div .homecarousel-slide-item .slide-item .slide-text {
+    background: rgba(255, 255, 255, .75);
+}
+.homepage-carousel > div .homecarousel-slide-item .slide-item .slide-text .heading-content h1,
+.homepage-carousel > div .homecarousel-slide-item .slide-item .slide-text .heading-content p {
+    color: #000;
+}
+
+/* Jumbotron */
+.jumbotron-block .inner-wrap p {
+    color: #fff;
+}
+
+/* Cursos disponíveis */
+.available-courses .available-block .course-slider .slick-slide .available-content .available-img {
+    height: 220px;
+}
+.available-courses .available-block .course-slider .slick-slide .available-content .available-img a,
+.available-courses .available-block .course-slider .slick-slide .available-content .available-img img {
+    object-fit: contain;
+}
+.available-courses .available-block .course-slider .slick-slide .available-content .available-img:after {
+    background: rgba(34, 56, 111, .51);
+}
+
+/* Lista de categorias e cursos */
+#frontpage-category-combo {
+    background: transparent;
+}
+.course_category_tree .coursebox .content .courseimage {
+    margin: 2px;
+    padding: 0;
+    border: 0;
+}
+.course_category_tree .coursebox .content .courseimage img {
+    max-width: 90px;
+    height: auto;
+}
+.coursebox .customfieldname,
+.coursebox .customfieldseparator {
+    display: none;
+}
+
+/* Caixa de busca */
+.pagelayout-frontpage #page #page-content .box .simplesearchform {
+    width: 80%;
+    align-self: center;
+}
+.pagelayout-frontpage #page #page-content .box form {
+    border: 0;
+    padding: 30px;
+}
+
+/* Campos de formulário */
+.form-control {
+    border: 2px solid #8f959e;
+}
+
+/* Rodapé */
+#footer .footer-bottom {
+    background: #f0c10c;
+}
+#footer .footer-bottom,
+#footer .footer-bottom p,
+#footer .footer-bottom a {
+    color: #22386f;
+}

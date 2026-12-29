@@ -211,7 +211,7 @@
     padding: 40px 0;
     text-align: center;
     h2 {
-        color: $primary;
+        color: $secondary;
     }
     .site-stats-list {
         display: flex;
@@ -226,13 +226,13 @@
         align-items: center;
         flex: 1 1 200px;
         max-width: 320px;
-        color: $secondary;
+        color: $primary;
     }
     .site-stat-value {
         font-size: 46px;
         font-weight: bold;
         line-height: 1.2;
-        color: $primary;
+        color: $secondary;
     }
     .site-stat-icon {
         font-size: 32px;
@@ -1546,7 +1546,7 @@
         color: var(--#{$prefix}body-color);
     }
 
-    // Site statistics icons and names: the secondary colour may be too dark for this background.
+    // Site statistics icons and names: the primary colour may be too dark for this background.
     .site-stats .site-stat {
         color: var(--#{$prefix}body-color);
     }
