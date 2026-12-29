@@ -109,25 +109,24 @@ class course_renderer extends \core_course_renderer {
         $coursename = $chelper->get_course_formatted_name($course);
         $data['name'] = $coursename;
         $data['link'] = new \moodle_url('/course/view.php', ['id' => $course->id]);
-        $noimgurl = $this->output->image_url('no-image', 'theme');
+        $imgurl = '';
         foreach ($course->get_course_overviewfiles() as $file) {
-            $isimage = $file->is_valid_image();
-            $imgurl = moodle_url::make_file_url(
-                "$CFG->wwwroot/pluginfile.php",
-                '/'
-                    . $file->get_contextid() . '/'
-                    . $file->get_component() . '/'
-                    . $file->get_filearea()
-                    . $file->get_filepath()
-                    . $file->get_filename(),
-                !$isimage
-            );
-            if (!$isimage) {
-                $imgurl = $noimgurl;
+            if ($file->is_valid_image()) {
+                $imgurl = moodle_url::make_file_url(
+                    "$CFG->wwwroot/pluginfile.php",
+                    '/'
+                        . $file->get_contextid() . '/'
+                        . $file->get_component() . '/'
+                        . $file->get_filearea()
+                        . $file->get_filepath()
+                        . $file->get_filename()
+                );
             }
         }
-        if (empty($imgurl)) {
-            $imgurl = $noimgurl;
+        $data['generatedimg'] = empty($imgurl);
+        if ($data['generatedimg']) {
+            // Same pattern as in the dashboard. It is embedded because its URL only works for users with access to the course.
+            $imgurl = $this->output->get_generated_image_for_id($course->id);
         }
         $data['imgurl'] = $imgurl;
         return $data;
