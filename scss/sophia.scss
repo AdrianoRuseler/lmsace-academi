@@ -1,5 +1,7 @@
-/* Cursos em destaque: a imagem já traz o nome do curso, então o texto fica transparente.
-   Cursos sem imagem continuam mostrando o nome. */
+// Style of the Sophia portal. It is loaded last, so it changes the style of the original theme.
+
+// Promoted courses: the image already has the course name, so the text is transparent.
+// Courses without an image still show their name.
 .promoted-courses {
     text-align: center;
 }
@@ -17,32 +19,32 @@
     color: transparent;
 }
 .promoted-courses .promatedcourse-slider .slider-item .course-box:has(img[src*="no-image"]) .info a {
-    color: #22386f;
+    color: $primary;
 }
 
-/* Recursos do site */
+// Site features
 .site-features.icon-block .custom-site-expo .sitebox .site-feature-body {
     text-align: center;
 }
 
-/* Carrossel */
+// Slider
 .homepage-carousel > div .homecarousel-slide-item .slide-item .slide-main-background {
     padding-bottom: 40px;
 }
 .homepage-carousel > div .homecarousel-slide-item .slide-item .slide-text {
-    background: rgba(255, 255, 255, .75);
+    background: rgba($white, .75);
 }
 .homepage-carousel > div .homecarousel-slide-item .slide-item .slide-text .heading-content h1,
 .homepage-carousel > div .homecarousel-slide-item .slide-item .slide-text .heading-content p {
-    color: #000;
+    color: $black;
 }
 
-/* Jumbotron */
+// Jumbotron
 .jumbotron-block .inner-wrap p {
-    color: #fff;
+    color: $white;
 }
 
-/* Cursos disponíveis */
+// Available courses
 .available-courses .available-block .course-slider .slick-slide .available-content .available-img {
     height: 220px;
 }
@@ -51,10 +53,10 @@
     object-fit: contain;
 }
 .available-courses .available-block .course-slider .slick-slide .available-content .available-img:after {
-    background: rgba(34, 56, 111, .51);
+    background: rgba($primary, .51);
 }
 
-/* Lista de categorias e cursos */
+// List of categories and courses
 #frontpage-category-combo {
     background: transparent;
 }
@@ -72,7 +74,7 @@
     display: none;
 }
 
-/* Caixa de busca */
+// Search box
 .pagelayout-frontpage #page #page-content .box .simplesearchform {
     width: 80%;
     align-self: center;
@@ -82,17 +84,17 @@
     padding: 30px;
 }
 
-/* Campos de formulário */
+// Form fields
 .form-control {
     border: 2px solid #8f959e;
 }
 
-/* Rodapé */
+// Footer
 #footer .footer-bottom {
-    background: #f0c10c;
+    background: $secondary;
 }
 #footer .footer-bottom,
 #footer .footer-bottom p,
 #footer .footer-bottom a {
-    color: #22386f;
+    color: $primary;
 }

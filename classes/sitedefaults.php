@@ -94,7 +94,6 @@ class sitedefaults {
      */
     public static function get(): array {
         return [
-            'customcss' => file_get_contents(__DIR__ . '/../style/sitedefaults.css'),
             // General.
             'primarycolor' => '#22386f',
             'secondarycolor' => '#f0c10c',

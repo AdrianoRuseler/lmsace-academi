@@ -8,7 +8,7 @@ A responsive Moodle theme based on Boost. This is a fork of [Academi](https://gi
 
 - **Brazilian Portuguese translation** in `lang/pt_br`, with a variant for universities in `lang/pt_br_uni` that uses "disciplina" for course. It needs the `pt_br_uni` language pack, which takes all other strings from `pt_br`.
 - **Site statistics**: a front page block with numbers such as users, courses and activities. There are 29 statistics to choose from, and they can also be shown on the login page.
-- **Portal Sophia defaults**: a new installation starts with the portal's colours, images, texts and custom CSS.
+- **Portal Sophia defaults**: a new installation starts with the portal's colours, images and texts. The portal's style is part of the theme, so the **Custom CSS** field starts empty.
 - **Generated course images**: in the available courses, a course without an image shows the same pattern as in the dashboard.
 - **Automated tests** for Moodle 5.3, PHP 8.4 and MariaDB 11.4.
 
@@ -121,10 +121,10 @@ The default values and images are in these files:
 | File | Content |
 |---|---|
 | `classes/sitedefaults.php` | Default value of each setting and list of images |
-| `style/sitedefaults.css` | Default custom CSS |
+| `scss/sophia.scss` | Style of the portal, added to the original theme |
 | `pix/home/` | Images |
 
-They apply only to new installations and to settings that have no saved value. To use this theme for another site, change these files before installing it, or change the settings afterwards.
+The style applies to every site that uses this theme, and the **Custom CSS** field can override it. The values and images apply only to new installations and to settings that have no saved value. To use this theme for another site, change these files before installing it, or change the settings afterwards.
 
 To go back to the defaults in a site that already has the theme, reinstall it. **This deletes all the current Academi settings and images of the site.**
 
