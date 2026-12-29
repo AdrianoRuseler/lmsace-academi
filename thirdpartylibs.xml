@@ -10,8 +10,15 @@
     <library>
         <location>amd/src/slick.js</location>
         <name>Slick</name>
-        <version>1.8.1</version>
-        <license>Apache</license>
-        <licenseversion>1.8.1</licenseversion>
+        <version>2.0.1</version>
+        <license>MIT</license>
+        <repository>https://github.com/kenwheeler/slick</repository>
+    </library>
+    <library>
+        <location>style/slick.css</location>
+        <name>Slick</name>
+        <version>2.0.1</version>
+        <license>MIT</license>
+        <repository>https://github.com/kenwheeler/slick</repository>
     </library>
 </libraries>
