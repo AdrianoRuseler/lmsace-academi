@@ -21,6 +21,7 @@
  * @author    LMSACE Dev Team
  * @license    http://www.gnu.org/copyleft/gpl.html GNU GPL v3 or later
  */
+
 defined('MOODLE_INTERNAL') || die();
 require_once(dirname(__FILE__) . '/footer.php');
 require_once($CFG->dirroot . '/theme/academi/lib.php');

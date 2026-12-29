@@ -21,6 +21,7 @@
  * @author    LMSACE Dev Team
  * @license    http://www.gnu.org/copyleft/gpl.html GNU GPL v3 or later
  */
+
 defined('MOODLE_INTERNAL') || die();
 
 $copyrightfooter = theme_academi_get_setting('copyright_footer', 'format_html');

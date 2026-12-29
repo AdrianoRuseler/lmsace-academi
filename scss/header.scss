@@ -346,7 +346,7 @@
     .editmode-switch-form {
         .input-group {
             label {
-                color: $white !important;
+                color: $white !important; // stylelint-disable-line declaration-no-important
             }
             .form-switch .form-check-input {
                 line-height: 16px;
@@ -387,15 +387,15 @@
 #header .message-app {
     .header-container {
         .badge {
-            background-color: $primary !important;
+            background-color: $primary !important; // stylelint-disable-line declaration-no-important
         }
         .input-group .input-group-prepend .input-group-text {
-            padding-right: 10px !important;
+            padding-right: 10px !important; // stylelint-disable-line declaration-no-important
         }
     }
     .body-container {
         .view-overview-body .section .badge {
-            background-color: $primary !important;
+            background-color: $primary !important; // stylelint-disable-line declaration-no-important
         }
         .nav .nav-item a.nav-link.active,
         .view-overview-body .section .btn:focus {
@@ -608,16 +608,16 @@
     .message-app {
         .header-container {
             .input-group .input-group-prepend .input-group-text {
-                padding-right: 10px !important;
+                padding-right: 10px !important; // stylelint-disable-line declaration-no-important
             }
             .badge {
-                background-color: $primary !important;
+                background-color: $primary !important; // stylelint-disable-line declaration-no-important
             }
         }
         .body-container {
             .view-overview-body .section {
                 .badge {
-                    background-color: $primary !important;
+                    background-color: $primary !important; // stylelint-disable-line declaration-no-important
                 }
                 .btn:focus {
                     color: $primary;

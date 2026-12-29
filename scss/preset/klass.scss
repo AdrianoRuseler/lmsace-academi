@@ -63,7 +63,7 @@ body {
     }
 }
 #page-wrapper #page #page-content {
-    padding-bottom: 0 !important;
+    padding-bottom: 0 !important; // stylelint-disable-line declaration-no-important
 }
 .course_category_tree .category {
     > .info > .categoryname.aabtn:before {

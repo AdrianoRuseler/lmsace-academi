@@ -6,13 +6,13 @@
         }
         #page-header .header-actions-container .header-action {
             .bulkEnable {
-                color: $primary !important;
+                color: $primary !important; // stylelint-disable-line declaration-no-important
                 border: 1px solid $primary;
                 border-radius: 5px;
                 &:hover,
                 &:focus,
                 &:active {
-                    color: $white !important;
+                    color: $white !important; // stylelint-disable-line declaration-no-important
                     background-color: $primary;
                 }
                 i.icon {

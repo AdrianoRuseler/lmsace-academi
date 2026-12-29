@@ -54,7 +54,7 @@ legend {
 .collapsable-section a.btn-icon {
     height: 34px;
     span {
-        margin-right: 0 !important;
+        margin-right: 0 !important; // stylelint-disable-line declaration-no-important
     }
 }
 .listitem .action-menu .dropdown-toggle {
@@ -90,7 +90,7 @@ legend {
     }
     span {
         &.badge {
-            color: $white !important;
+            color: $white !important; // stylelint-disable-line declaration-no-important
             background: $primary;
             padding: 5px;
             box-shadow: none;
@@ -275,9 +275,9 @@ legend {
     .moremenu .nav-tabs {
         .dropdownmoremenu .dropdown-menu {
             margin-top: 0;
-            top: 100% !important;
-            transform: none !important;
-            left: auto !important;
+            top: 100% !important; // stylelint-disable-line declaration-no-important
+            transform: none !important; // stylelint-disable-line declaration-no-important
+            left: auto !important; // stylelint-disable-line declaration-no-important
             right: 0;
             // Same background as the tab items (li.nav-item).
             background-color: $wild_sand;
@@ -508,7 +508,7 @@ body:not(.pagelayout-maintenance) #page-wrapper {
 
 @media (max-width: 450px) {
     .secondary-navigation .moremenu .nav-tabs .dropdownmoremenu .dropdown-menu {
-        left: 0 !important;
+        left: 0 !important; // stylelint-disable-line declaration-no-important
     }
 }
 /* End of Page Content */
