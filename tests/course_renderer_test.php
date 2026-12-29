@@ -57,7 +57,7 @@ final class course_renderer_test extends \advanced_testcase {
      * Without selected courses, the promoted courses block shows all the visible ones.
      */
     public function test_promoted_courses_empty_setting(): void {
-        global $CFG, $PAGE;
+        global $CFG, $PAGE, $SITE;
         require_once($CFG->dirroot . '/course/renderer.php');
         $this->resetAfterTest();
         $this->setAdminUser();
@@ -67,6 +67,7 @@ final class course_renderer_test extends \advanced_testcase {
         $generator->create_course(['fullname' => 'Course two']);
         $generator->create_course(['fullname' => 'Course hidden', 'visible' => 0]);
         $PAGE->set_url('/');
+        $PAGE->set_course($SITE);
         $PAGE->force_theme('academi');
         $PAGE->initialise_theme_and_output();
         $renderer = new output\core\course_renderer($PAGE, RENDERER_TARGET_GENERAL);
