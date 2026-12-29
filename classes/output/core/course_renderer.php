@@ -147,6 +147,18 @@ class course_renderer extends \core_course_renderer {
     }
 
     /**
+     * IDs of all the visible courses, in the order of the course list and up to the front page course limit.
+     *
+     * @return int[]
+     */
+    protected function get_all_course_ids(): array {
+        global $CFG;
+        $courses = \core_course_category::top()->get_courses(['recursive' => true]);
+        $ids = array_keys(array_filter($courses, fn($course) => $course->visible));
+        return array_slice($ids, 0, $CFG->frontpagecourselimit ?: null);
+    }
+
+    /**
      * Promoted course content for the theme front page.
      *
      * @return string
@@ -158,7 +170,11 @@ class course_renderer extends \core_course_renderer {
         $promotedtitle = theme_academi_get_setting('promotedtitle', 'format_html');
         $promotedtitle = theme_academi_lang($promotedtitle);
         $promotedcoursedesc = theme_academi_lang(theme_academi_get_setting('promotedcoursedesc'));
-        $featuredids = theme_academi_get_setting('promotedcourses');
+        $featuredids = trim((string) theme_academi_get_setting('promotedcourses'));
+        if ($pcoursestatus && $featuredids === '') {
+            // No courses selected: show all of them.
+            $featuredids = implode(',', $this->get_all_course_ids());
+        }
         $promotedcontent = empty($promotedtitle) && empty($promotedcoursedesc) ? false : true;
         $blockisempty = empty($promotedtitle) && empty($promotedcoursedesc) && empty($featuredids) ? false : $pcoursestatus;
         $blocks = [];

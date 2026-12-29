@@ -308,6 +308,8 @@ Using this setting, you can provide a description for the title of the promoted 
 
 With this setting, you can provide the IDs of promoted courses separated by commas to display them in the Promoted Course block on the site's front page.
 
+If this setting is empty, the block shows all the visible courses, up to the maximum number of courses set in the site home settings.
+
 ![pcourses](https://github.com/lmsace/academi/assets/98076459/289a1fac-8c44-4efb-8826-65b10e248a03)
 
 ## Site Features
