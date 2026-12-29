@@ -52,4 +52,29 @@ final class course_renderer_test extends \advanced_testcase {
         $this->assertFalse($data['generatedimg']);
         $this->assertStringEndsWith('/course/overviewfiles/course.png', (string) $data['imgurl']);
     }
+
+    /**
+     * Without selected courses, the promoted courses block shows all the visible ones.
+     */
+    public function test_promoted_courses_empty_setting(): void {
+        global $CFG, $PAGE;
+        require_once($CFG->dirroot . '/course/renderer.php');
+        $this->resetAfterTest();
+        $this->setAdminUser();
+
+        $generator = $this->getDataGenerator();
+        $first = $generator->create_course(['fullname' => 'Course one']);
+        $generator->create_course(['fullname' => 'Course two']);
+        $generator->create_course(['fullname' => 'Course hidden', 'visible' => 0]);
+        $PAGE->set_url('/');
+        $PAGE->force_theme('academi');
+        $renderer = new output\core\course_renderer($PAGE, RENDERER_TARGET_GENERAL);
+
+        // The setting is empty in a new site, because there were no courses when the theme was installed.
+        $this->assertSame('', get_config('theme_academi', 'promotedcourses'));
+        $html = $renderer->promoted_courses();
+        $this->assertStringContainsString('Course one', $html);
+        $this->assertStringContainsString('Course two', $html);
+        $this->assertStringNotContainsString('Course hidden', $html);
+    }
 }
