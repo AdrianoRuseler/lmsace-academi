@@ -139,7 +139,7 @@ class academi_blocks {
         if (!theme_academi_get_setting('sitestatsstatus')) {
             return '';
         }
-        $items = sitestats::export(explode(',', (string) theme_academi_get_setting('sitestatsitems')));
+        $items = sitestats::export_selected();
         return $OUTPUT->render_from_template('theme_academi/sitestats', [
             'title' => theme_academi_get_setting('sitestatstitle'),
             'desc' => theme_academi_get_setting('sitestatsdesc'),

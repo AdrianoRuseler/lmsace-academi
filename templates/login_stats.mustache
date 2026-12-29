@@ -1,0 +1,51 @@
+{{!
+    This file is part of Moodle - http://moodle.org/
+
+    Moodle is free software: you can redistribute it and/or modify
+    it under the terms of the GNU General Public License as published by
+    the Free Software Foundation, either version 3 of the License, or
+    (at your option) any later version.
+
+    Moodle is distributed in the hope that it will be useful,
+    but WITHOUT ANY WARRANTY; without even the implied warranty of
+    MERCHANTABILITY or FITNESS FOR A PARTICULAR PURPOSE.  See the
+    GNU General Public License for more details.
+
+    You should have received a copy of the GNU General Public License
+    along with Moodle.  If not, see <http://www.gnu.org/licenses/>.
+}}
+{{!
+    @template theme_academi/login_stats
+
+    Site statistics shown in the left panel of the login page.
+
+    Context variables required for this template:
+    * hasloginstats - Whether there are statistics to show
+    * loginstatstitle - Title of the statistics
+    * loginstats - List of statistics: key, icon (Font Awesome name), label and value
+
+    Example context (json):
+    {
+        "hasloginstats": true,
+        "loginstatstitle": "Site numbers",
+        "loginstats": [
+            {"key": "users", "icon": "users", "label": "Users", "value": "6924"},
+            {"key": "courses", "icon": "server", "label": "Courses", "value": "47"},
+            {"key": "activities", "icon": "pencil", "label": "Activities", "value": "1219"}
+        ]
+    }
+}}
+{{#hasloginstats}}
+    <div class="login-site-stats">
+        {{#loginstatstitle}}<p class="login-site-stats-title">{{loginstatstitle}}</p>{{/loginstatstitle}}
+        <ul class="login-site-stats-list list-unstyled">
+            {{#loginstats}}
+                <li class="login-site-stat">
+                    <strong class="login-layout-stat-value">{{value}}</strong>
+                    <i class="login-site-stat-icon fa fa-{{icon}}" aria-hidden="true"></i>
+                    <span>{{label}}</span>
+                </li>
+            {{/loginstats}}
+        </ul>
+    </div>
+{{/hasloginstats}}

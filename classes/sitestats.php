@@ -100,6 +100,15 @@ class sitestats {
     }
 
     /**
+     * Template data for the statistics selected in the theme settings.
+     *
+     * @return array[] same format as {@see self::export()}.
+     */
+    public static function export_selected(): array {
+        return self::export(explode(',', (string) theme_academi_get_setting('sitestatsitems')));
+    }
+
+    /**
      * Template data for the given statistics.
      *
      * @param string[] $keys statistics to show. Unknown or unavailable ones are ignored.

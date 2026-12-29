@@ -82,6 +82,30 @@ final class sitestats_test extends \advanced_testcase {
     }
 
     /**
+     * The login panel shows the site statistics in place of the default ones about Moodle.
+     */
+    public function test_login_panel(): void {
+        global $OUTPUT;
+        $this->resetAfterTest();
+        $context = [
+            'showdefaultloginpanel' => true,
+            'hasloginstats' => true,
+            'loginstatstitle' => 'Site numbers',
+            'loginstats' => sitestats::export(['users', 'courses']),
+        ];
+        $tagline = get_string('loginpaneltagline');
+
+        $html = $OUTPUT->render_from_template('theme_academi/core/login_panel', $context);
+        $this->assertSame(2, substr_count($html, 'class="login-site-stat"'));
+        $this->assertStringNotContainsString($tagline, $html);
+
+        $context['hasloginstats'] = false;
+        $html = $OUTPUT->render_from_template('theme_academi/core/login_panel', $context);
+        $this->assertStringNotContainsString('login-site-stat', $html);
+        $this->assertStringContainsString($tagline, $html);
+    }
+
+    /**
      * Big numbers have a thousands separator.
      */
     public function test_format_number(): void {
