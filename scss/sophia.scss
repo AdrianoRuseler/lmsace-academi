@@ -1,7 +1,7 @@
 // Style of the Sophia portal. It is loaded last, so it changes the style of the original theme.
 
 // Promoted courses: the image already has the course name, so the text is transparent.
-// Courses without an image still show their name.
+// Courses without an image show their name over the generated pattern.
 .promoted-courses {
     text-align: center;
 }
@@ -12,14 +12,25 @@
 .promoted-courses .promatedcourse-slider .slider-item .course-box .thumb img {
     object-fit: contain;
 }
-.promoted-courses .promatedcourse-slider .slider-item .course-box:not(:has(img[src*="no-image"])) .info h5 {
+.promoted-courses .promatedcourse-slider .slider-item .course-box .thumb img.generated-img {
+    object-fit: cover;
+}
+.promoted-courses .promatedcourse-slider .slider-item .course-box:not(:has(img.generated-img)) .info h5 {
     font-size: 60px;
 }
-.promoted-courses .promatedcourse-slider .slider-item .course-box:not(:has(img[src*="no-image"])) .info a {
+.promoted-courses .promatedcourse-slider .slider-item .course-box:not(:has(img.generated-img)) .info a {
     color: transparent;
 }
-.promoted-courses .promatedcourse-slider .slider-item .course-box:has(img[src*="no-image"]) .info a {
-    color: $primary;
+.promoted-courses .promatedcourse-slider .slider-item .course-box:has(img.generated-img) .info h5 {
+    font-size: 1.25rem;
+}
+.promoted-courses .promatedcourse-slider .slider-item .course-box:has(img.generated-img) .info a {
+    display: inline-block;
+    max-width: 100%;
+    padding: 8px 14px;
+    border-radius: 6px;
+    background: rgba($primary, .9);
+    color: $white;
 }
 
 // Site features
