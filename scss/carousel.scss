@@ -56,8 +56,22 @@
     position: relative;
     > div {
         height: 100%;
+        .slick-list,
+        .slick-track {
+            height: 100%;
+        }
+        // Until the slider starts, show the first slide only, without its text.
+        &:not(.slick-initialized) {
+            .homecarousel-slide-item:not(:first-child) {
+                display: none;
+            }
+            .slide-text {
+                opacity: 0;
+            }
+        }
         .homecarousel-slide-item {
             height: 100%;
+            position: relative; // The text is placed inside its slide.
             .slide-item {
                 height: 100%;
                 .slide-main-background {
@@ -100,9 +114,10 @@
 
 .homepage-carousel {
     .controls {
-        a.carousel-control {
+        .carousel-control {
             width: 44px;
             height: 44px;
+            padding: 0;
             line-height: 38px;
             text-align: center;
             background-color: $primary;
@@ -132,23 +147,17 @@
                 }
             }
         }
-        ol {
-            display: none;
-        }
     }
 }
 
 .dir-rtl .homepage-carousel {
-    .controls a.carousel-control {
+    .controls .carousel-control {
         &.left:before {
             content: '\f105';
         }
         &.right:before {
             content: '\f104';
         }
-    }
-    > div .slidesContainer {
-        float: left;
     }
 }
 

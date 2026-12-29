@@ -43,15 +43,11 @@
 
     {{#sliderblockstatus}}
         <div class="homepage-carousel">
-            {{#numofslide}}
-                <a href="#" class="prevBtn carousel-control left"> <span aria-hidden="true"></span> </a>
-                <a href="#" class="nextBtn carousel-control right"> <span aria-hidden="true"></span> </a>
-            {{/numofslide}}
             <div id="homepage-carousel">
                 {{#slides}}
                     {{#slidestatus}}
                         {{#slideimg}}
-                            <div class="homecarousel-slide-item carousel-item">
+                            <div class="homecarousel-slide-item">
                                 <div class="slide-item slide-content {{overlayClass}}">
                                     <div class="slide-main-background">
                                         {{#slideimg}}
@@ -85,6 +81,10 @@
                     {{/slidestatus}}
                 {{/slides}}
             </div>
+            <span class="controls">
+                <button type="button" class="prevBtn carousel-control left" aria-label="{{#str}}previous{{/str}}"></button>
+                <button type="button" class="nextBtn carousel-control right" aria-label="{{#str}}next{{/str}}"></button>
+            </span>
         </div>
     {{/sliderblockstatus}}
 {{/status}}
