@@ -1088,6 +1088,10 @@
                     border-top-left-radius: 5px;
                     border-top-right-radius: 5px;
                 }
+                // Generated patterns always fill the card, even if the custom CSS shows the course images in full.
+                img.generated-img {
+                    object-fit: cover;
+                }
             }
             .available-info {
                 width: 100%;
