@@ -420,7 +420,11 @@ This option enables you to manage the visibility of the site statistics block on
 
 **Title and Description**
 
-Text shown above the numbers. Both accept plain text or a language key, such as `lang:sitestatsdefault`.
+Text shown with the numbers. The login page shows only the title. Both accept plain text or a language key, such as `lang:sitestatsdefault`.
+
+**Show on the login page**
+
+Shows the selected statistics in the left panel of the login page, in place of the default numbers about Moodle. If the site has custom login instructions, the statistics are shown below them. It does not depend on the front page block being active.
 
 **Statistics to show**
 
@@ -434,7 +438,7 @@ Select the numbers to show:
 - Quiz: quizzes, quiz attempts, questions
 - Others: badges, badges awarded, blog posts, competencies
 
-Everyone who can see the front page can see the selected numbers. They are cached and updated every 10 minutes.
+Everyone who can see the front page or the login page can see the selected numbers. They are cached and updated every 10 minutes.
 
 ## Jumbotron
 

@@ -37,7 +37,10 @@ $leftinstructions = !empty($CFG->auth_instructions)
 $hasloginbackgroundimage = !empty($theme->setting_file_url('loginbackgroundimage', 'loginbackgroundimage'));
 $showdefaultloginpanel = theme_academi_get_setting('showdefaultloginpanel') ?? false;
 
-$showleftpanel = !empty($leftinstructions) || $hasloginbackgroundimage || $showdefaultloginpanel;
+// Statistics of this site, shown in place of the default ones about Moodle.
+$loginstats = theme_academi_get_setting('sitestatslogin') ? \theme_academi\sitestats::export_selected() : [];
+
+$showleftpanel = !empty($leftinstructions) || $hasloginbackgroundimage || $showdefaultloginpanel || !empty($loginstats);
 
 $templatecontext += [
     'sitename' => format_string($SITE->shortname, true, ['context' => context_course::instance(SITEID), "escape" => false]),
@@ -46,5 +49,9 @@ $templatecontext += [
     'leftinstructions' => $leftinstructions,
     'showleftpanel' => $showleftpanel,
     'showdefaultloginpanel' => $showdefaultloginpanel,
+    'hasloginstats' => !empty($loginstats),
+    'loginstats' => $loginstats,
+    'loginstatstitle' => theme_academi_get_setting('sitestatstitle'),
+    'loginstatsonly' => !empty($loginstats) && empty($leftinstructions) && !$showdefaultloginpanel,
 ];
 echo $OUTPUT->render_from_template('theme_academi/login', $templatecontext);

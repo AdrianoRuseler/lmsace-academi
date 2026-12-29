@@ -35,6 +35,14 @@ $default = NO;
 $setting = new admin_setting_configcheckbox($name, $title, $description, $default);
 $temp->add($setting);
 
+// Show the statistics on the login page.
+$name = 'theme_academi/sitestatslogin';
+$title = get_string('sitestatslogin', 'theme_academi');
+$description = get_string('sitestatslogin_desc', 'theme_academi');
+$default = NO;
+$setting = new admin_setting_configcheckbox($name, $title, $description, $default);
+$temp->add($setting);
+
 // Site statistics block title.
 $name = 'theme_academi/sitestatstitle';
 $title = get_string('title', 'theme_academi');

@@ -22,6 +22,9 @@
     When leftinstructions is provided (i.e. the site has custom auth instructions configured),
     it fully replaces the entire default welcome section (title, tagline, and stats).
 
+    When hasloginstats is true, the selected site statistics are shown in place of the default tagline and stats,
+    and also below the custom instructions. See theme_academi/login_stats.
+
     Example context (json):
     {
         "leftinstructions": "<p>Welcome to our learning platform. Please log in to continue.</p>"
@@ -34,21 +37,24 @@
             <div class="mx-auto mb-4 text-start">
                 {{#str}}loginwelcomedescription{{/str}}
             </div>
-            <p class="mx-auto mb-4">{{#str}}loginpaneltagline{{/str}}</p>
-            <div class="login-layout-stats">
-                <div class="login-layout-stat">
-                    <strong class="login-layout-stat-value">{{#str}}loginstatusers_value{{/str}}</strong>
-                    <span>{{#str}}loginstatusers{{/str}}</span>
+            {{^hasloginstats}}
+                <p class="mx-auto mb-4">{{#str}}loginpaneltagline{{/str}}</p>
+                <div class="login-layout-stats">
+                    <div class="login-layout-stat">
+                        <strong class="login-layout-stat-value">{{#str}}loginstatusers_value{{/str}}</strong>
+                        <span>{{#str}}loginstatusers{{/str}}</span>
+                    </div>
+                    <div class="login-layout-stat">
+                        <strong class="login-layout-stat-value">{{#str}}loginstatsites_value{{/str}}</strong>
+                        <span>{{#str}}loginstatsites{{/str}}</span>
+                    </div>
+                    <div class="login-layout-stat">
+                        <strong class="login-layout-stat-value">{{#str}}loginstatcountries_value{{/str}}</strong>
+                        <span>{{#str}}loginstatcountries{{/str}}</span>
+                    </div>
                 </div>
-                <div class="login-layout-stat">
-                    <strong class="login-layout-stat-value">{{#str}}loginstatsites_value{{/str}}</strong>
-                    <span>{{#str}}loginstatsites{{/str}}</span>
-                </div>
-                <div class="login-layout-stat">
-                    <strong class="login-layout-stat-value">{{#str}}loginstatcountries_value{{/str}}</strong>
-                    <span>{{#str}}loginstatcountries{{/str}}</span>
-                </div>
-            </div>
+            {{/hasloginstats}}
+            {{> theme_academi/login_stats }}
         </div>
     {{/showdefaultloginpanel}}
 {{/leftinstructions}}
@@ -57,5 +63,11 @@
         <div class="mx-auto text-start">
             {{{leftinstructions}}}
         </div>
+        {{> theme_academi/login_stats }}
     </div>
 {{/leftinstructions}}
+{{#loginstatsonly}}
+    <div class="login-layout-left-content">
+        {{> theme_academi/login_stats }}
+    </div>
+{{/loginstatsonly}}
