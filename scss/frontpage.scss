@@ -973,6 +973,10 @@
         }
         .slider-item .course-box {
             position: relative;
+            &:before {
+                // Let clicks reach the link under it.
+                pointer-events: none;
+            }
             .thumb {
                 height: 280px;
                 position: relative;
@@ -986,6 +990,8 @@
                     top: 0;
                     left: 0;
                     z-index: 0;
+                    // Let clicks reach the link under it.
+                    pointer-events: none;
                 }
                 a {
                     width: 100%;
@@ -1062,6 +1068,8 @@
                 &:after {
                     background: $white;
                     content: "";
+                    // Let clicks reach the link under it.
+                    pointer-events: none;
                     width: 50px;
                     height: 130%;
                     left: -115px;
