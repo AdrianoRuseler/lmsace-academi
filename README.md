@@ -39,7 +39,26 @@ Use the `MOODLE_503_STABLE` branch.
 
 3. Select Academi in **Site administration > Appearance > Themes**.
 
-If visitors are sent to the login page instead of the front page, check that the **Enable Home** setting (`enablemyhome`) is on. It can be off in new Moodle 5.3 sites.
+### Showing the home page to visitors who are not logged in
+
+New Moodle 5.3 sites send visitors to the login page. This is a Moodle setting, not a theme one. To show the home page to everyone:
+
+1. In **Site administration > Login > Login settings**, turn off **Force users to log in** (`forcelogin`).
+2. In **Site administration > Appearance > Navigation**, turn on **Enable Home** (`enablemyhome`).
+
+Or, from the Moodle root folder:
+
+```bash
+php admin/cli/cfg.php --name=forcelogin --set=0
+php admin/cli/cfg.php --name=enablemyhome --set=1
+php admin/cli/purge_caches.php
+```
+
+Open the site in a private browser window to check it.
+
+In **Site administration > Site home > Site home settings**, choose what appears besides the theme blocks: **Site home** is for visitors, and **Site home items when logged in** is for logged-in users.
+
+With `forcelogin` off, anyone can see the list of visible courses. Opening a course still needs a login or guest access.
 
 ## Updating
 
