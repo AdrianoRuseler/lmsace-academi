@@ -68,6 +68,7 @@ final class course_renderer_test extends \advanced_testcase {
         $generator->create_course(['fullname' => 'Course hidden', 'visible' => 0]);
         $PAGE->set_url('/');
         $PAGE->force_theme('academi');
+        $PAGE->initialise_theme_and_output();
         $renderer = new output\core\course_renderer($PAGE, RENDERER_TARGET_GENERAL);
 
         // The setting is empty in a new site, because there were no courses when the theme was installed.
