@@ -56,9 +56,38 @@ php admin/cli/purge_caches.php
 
 Open the site in a private browser window to check it.
 
-In **Site administration > Site home > Site home settings**, choose what appears besides the theme blocks: **Site home** is for visitors, and **Site home items when logged in** is for logged-in users.
-
 With `forcelogin` off, anyone can see the list of visible courses. Opening a course still needs a login or guest access.
+
+### Showing all courses and the course search on the home page
+
+In **Site administration > Site home > Site home settings**, select these items in this order:
+
+1. **List of courses**: carousel with the available courses
+2. **Combo list**: all courses, grouped by category
+3. **Course search box**
+
+Do it in both settings: **Site home** is for visitors, and **Site home items when logged in** is for logged-in users. The theme blocks, such as the slider and the site statistics, appear for both.
+
+Or, from the Moodle root folder:
+
+```bash
+php admin/cli/cfg.php --name=frontpage --set=6,4,7
+php admin/cli/cfg.php --name=frontpageloggedin --set=6,4,7
+php admin/cli/cfg.php --name=maxcategorydepth --set=5
+php admin/cli/purge_caches.php
+```
+
+The categories start collapsed. To show them open, set **Combo list display style** to **Expanded** in the **General** tab of the Academi settings, or run:
+
+```bash
+php admin/cli/cfg.php --component=theme_academi --name=comboListboxType --set=0
+```
+
+If a course is missing from the list:
+
+- **More than 20 courses in a category**: the list shows the first 20 and a link to the others. Increase `coursesperpage` to show more.
+- **Subcategories**: they appear only down to the level set in `maxcategorydepth`. The Moodle default is 2.
+- **Hidden courses**: only users with permission, such as administrators, see them.
 
 ## Updating
 
