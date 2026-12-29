@@ -1,0 +1,42 @@
+<?php
+// This file is part of Moodle - http://moodle.org/
+//
+// Moodle is free software: you can redistribute it and/or modify
+// it under the terms of the GNU General Public License as published by
+// the Free Software Foundation, either version 3 of the License, or
+// (at your option) any later version.
+//
+// Moodle is distributed in the hope that it will be useful,
+// but WITHOUT ANY WARRANTY; without even the implied warranty of
+// MERCHANTABILITY or FITNESS FOR A PARTICULAR PURPOSE.  See the
+// GNU General Public License for more details.
+//
+// You should have received a copy of the GNU General Public License
+// along with Moodle.  If not, see <http://www.gnu.org/licenses/>.
+
+/**
+ * Brazilian Portuguese for universities lang file
+ *
+ * It only has the strings that change "curso" to "disciplina". Moodle takes all the others from pt_br,
+ * the parent language of pt_br_uni.
+ *
+ * @package    theme_academi
+ * @copyright  2015 onwards LMSACE Dev Team (http://www.lmsace.com)
+ * @author    LMSACE Dev Team
+ * @license    http://www.gnu.org/copyleft/gpl.html GNU GPL v3 or later
+ */
+
+$string['availablecoursetype'] = 'Estilo de exibição das disciplinas disponíveis';
+$string['availablecoursetype_desc'] = 'Selecione um estilo de exibição para a lista de disciplinas disponíveis.';
+$string['learnanytimedesc'] = 'Aproveite nossas disciplinas on-line gratuitas, onde e quando quiser. Acesse o conteúdo das disciplinas no celular, tablet ou computador.';
+$string['pcourses'] = 'Disciplinas em destaque';
+$string['pcoursesdesc'] = 'Informe os IDs das disciplinas em destaque separados por vírgulas.';
+$string['promotedcoursesheading'] = 'Disciplinas em destaque';
+$string['promotedtitledefault'] = 'DISCIPLINAS EM DESTAQUE';
+$string['promotedtitledesc'] = 'Informe o título do bloco Disciplinas em destaque,
+usando uma chave de idioma ou um texto. Por exemplo: lang:display ou Display';
+$string['sitestats_categories'] = 'Categorias de disciplinas';
+$string['sitestats_coursecompletions'] = 'Conclusões de disciplina';
+$string['sitestats_courses'] = 'Disciplinas';
+$string['sitestatsitems_desc'] = 'Selecione os números que serão exibidos na página inicial e na página de login. Eles ficam visíveis para todos que têm acesso a essas páginas. Disciplinas e atividades ocultas, usuários excluídos e a conta de visitante não são contados. Os números são atualizados a cada 10 minutos.';
+$string['viewallcourses'] = 'Ver todas as disciplinas';
