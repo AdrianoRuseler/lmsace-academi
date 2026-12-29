@@ -172,7 +172,8 @@ class sitedefaults {
             'sitefeaturedesc' => '',
             'numberofsitefeature' => '3',
             'sitefblock1title' => 'EQUIPE DE ESPECIALISTAS',
-            'sitefblock1content' => 'Os conteúdos são de autoria dos professores da UTFPR-CT. Os materiais didáticos e as atividades ' .
+            'sitefblock1content' => 'Os conteúdos são de autoria dos professores da UTFPR-CT. Os materiais ' .
+                'didáticos e as atividades ' .
                 'são desenvolvidos para proporcionar ao estudante a experiência de construção do próprio ' .
                 'conhecimento',
             'sitefblock1icon' => 'star',
@@ -181,7 +182,8 @@ class sitedefaults {
                 'disponibilizar conteúdo para profissionais e estudantes por meio de cursos online gratuitos em ' .
                 'diversas áreas do conhecimento',
             'sitefblock3title' => 'VERIFICAÇÃO DO CERTIFICADO',
-            'sitefblock3content' => 'Todos os nossos cursos têm certificado emitido pela Universidade Tecnológica Federal do Paraná. ' .
+            'sitefblock3content' => 'Todos os nossos cursos têm certificado emitido pela Universidade Tecnológica ' .
+                'Federal do Paraná. ' .
                 'Para verificar a autenticidade de um certificado basta acessar o menu "Verificar Certificado" ' .
                 'no rodapé da página.',
             'sitefblock3icon' => 'id-card-o',
@@ -212,7 +214,8 @@ class sitedefaults {
             'jumbotronbtntext' => 'Conheça a COTED',
             'jumbotronbtnlink' => 'https://utfpr.curitiba.br/coted/',
             // Footer.
-            'copyright_footer' => 'Copyright © 2017 - Desenvolvido por <a href="http://lmsace.com">LMSACE.com</a>. Distribuído por ' .
+            'copyright_footer' => 'Copyright © 2017 - Desenvolvido por <a href="http://lmsace.com">LMSACE.com</a>. ' .
+                'Distribuído por ' .
                 '<a href="https://moodle.org">Moodle</a>',
             'footnote' => '<p>O Portal Sophia é uma plataforma de Curso Online Aberto e Massivo (MOOC) que oferece cursos ' .
                 'de curta e média duração gratuitos, como alternativa de formação ao desenvolvimento rápido de ' .
