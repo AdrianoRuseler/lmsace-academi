@@ -3,9 +3,9 @@
     <library>
         <location>amd/src/jquery.sudoSlider.js</location>
         <name>Sudo Slider</name>
-        <version>3.4.10</version>
-        <license>Apache</license>
-        <licenseversion>3.4.10</licenseversion>
+        <version>3.5.1</version>
+        <license>MIT/GPL</license>
+        <repository>https://github.com/webbiesdk/SudoSlider</repository>
     </library>
     <library>
         <location>amd/src/slick.js</location>

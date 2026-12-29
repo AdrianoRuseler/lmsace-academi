@@ -1,5 +1,5 @@
 /**@preserve
- * Sudo Slider version 3.4.10 - jQuery plugin
+ * Sudo Slider version 3.5.1 - jQuery plugin
  * Written by Erik Krogh Kristensen erik@webbies.dk.
  * http://webbies.dk/SudoSlider/
  *
@@ -17,13 +17,13 @@
     var root = (typeof self == 'object' && self.self == self && self) ||
         (typeof global == 'object' && global.global == global && global);
 
-    // AMD.
+    // AMD
     if (typeof define === 'function' && define.amd) {
         define(['jquery'], function($) {
             factory($, root);
         });
 
-        // CommonJS.
+        // CommonJS
     } else if (typeof exports !== 'undefined') {
         var $ = require('jquery');
         factory($, root);
@@ -39,7 +39,7 @@
     var FALSE = false;
     var TRUE = true;
 
-    // Constants.
+    // Constants
     var PAGES_MARKER_STRING = "pages";
     var NEXT_STRING = "next";
     var PREV_STRING = "prev";
@@ -161,7 +161,7 @@
 
                 totalSlides = slidesJquery.length;
 
-                slidesJquery.each(function autofunction(index, elem) {
+                slidesJquery.each(function (index, elem) {
                     var that = $(elem);
                     slides[index] = that;
                     that.css({position: RELATIVE_STRING});
@@ -170,7 +170,7 @@
                     }
                 });
 
-                // Adding CSS classes.
+                // Adding CSS classes
                 slidesContainer.addClass(SLIDES_CONTAINER);
 
                 slidesJquery.addClass("slide");
@@ -221,7 +221,8 @@
                 numericControls = [];
                 destroyed = FALSE;
 
-                // Set obj overflow to hidden (and position to relative <strike>, if fade is enabled. </strike>).
+
+                // Set obj overflow to hidden (and position to relative <strike>, if fade is enabled. </strike>)
                 obj.css({overflow: HIDDEN_STRING});
                 if (obj.css("position") == "static") obj.css({position: RELATIVE_STRING}); // Fixed a lot of IE6 + IE7 bugs.
 
@@ -230,7 +231,7 @@
                 // The last CSS to make it work.
                 slidesContainer.add(slidesJquery).css({display: "block", position: RELATIVE_STRING, margin: "0"});
 
-                adjustPositionToPosition(0, 0, TRUE);
+                adjustPositionToPosition(0, 0);
 
                 option[7]/*slidecount*/ = parseInt10(option[7]/*slidecount*/);
 
@@ -239,8 +240,8 @@
 
                 option[7]/*slidecount*/ += option[8]/*movecount*/ - 1;
 
-                // Startslide can only be a number (and not 0). Converting from 1 index to 0 index.
-                // Unless it is the string "random".
+                // startslide can only be a number (and not 0). Converting from 1 index to 0 index.
+                // unless it is the string "random".
                 if (typeof option[9]/*startslide*/ == "string" && option[9]/*startslide*/.toLowerCase() == "random") {
                     option[9]/*startslide*/ = (Math.random() * totalSlides) | 0;
                 }
@@ -260,7 +261,7 @@
                     }
                 }
 
-                option[4]/*controlsfade*/ = option[4]/*controlsfade*/ && !option[15];/*continuous*/
+                option[4]/*controlsfade*/ = option[4]/*controlsfade*/ && !option[15]/*continuous*/;
 
                 if (option[10]/*responsive*/) {
                     adjustResponsiveLayout(TRUE);
@@ -271,7 +272,7 @@
                 slidesContainer[option[6]/*vertical*/ ? "height" : "width"](9000000)[option[6]/*vertical*/ ? "width" : "height"]("100%");
 
                 // If responsive is turned on, autowidth doesn't work.
-                option[28]/*autowidth*/ = option[28]/*autowidth*/ && !option[10];/*responsive*/
+                option[28]/*autowidth*/ = option[28]/*autowidth*/ && !option[10]/*responsive*/;
 
                 if (option[10]/*responsive*/) {
                     bindAndRegisterOff(jWin, "resize focus", adjustResponsiveLayout, "");
@@ -303,6 +304,7 @@
                         fadeControls(currentSlide, 0);
                     }
                 }
+
 
                 // Lets make those fast/normal/fast into some numbers we can make calculations with.
                 var optionsToConvert = [4/*controlsfadespeed*/, 1/*speed*/, 14/*pause*/];
@@ -605,7 +607,7 @@
                 fadeControl(slide < totalSlides - numberOfVisibleSlides, fadetime, TRUE);
             }
 
-            // Updating the 'current' class.
+            // Updating the 'current' class
             function setCurrent(i) {
                 i = getRealPos(i) + 1;
 
@@ -678,6 +680,7 @@
                 }
             }
 
+
             function autoHeightWidth(i) {
                 obj.ready(function () {
                     adjustHeightWidth(i);
@@ -719,6 +722,7 @@
                     adjustObject.width = getSliderDimensions(i, FALSE) || 1;
                 }
 
+
                 if (simpleObjectEquals(prevHeightWidthAdjustObject, adjustObject)) {
                     return;
                 } else {
@@ -751,24 +755,19 @@
                 adjustPositionToPosition(left, top);
             }
 
-            function adjustPositionToPosition(left, top, both) {
+            function adjustPositionToPosition(left, top) {
                 currentSliderPositionLeft = left;
                 currentSliderPositionTop = top;
 
-                if (option[38]/*useCSS*/ || both) {
-                    slidesContainer.css({transform: "translate(" + left + "px, " + top + "px)"});
+                function setMargins(left, top) {
+                    slidesContainer.css({
+                        marginLeft: left,
+                        marginTop: top
+                    });
                 }
-                if (!option[38]/*useCSS*/ || both) {
-                    function setMargins(left, top) {
-                        slidesContainer.css({
-                            marginLeft: left,
-                            marginTop: top
-                        });
-                    }
 
-                    setMargins(0, 0);
-                    setMargins(left, top);
-                }
+                setMargins(0, 0);
+                setMargins(left, top);
             }
 
             function getSlidePosition(slide, vertical) {
@@ -797,6 +796,8 @@
                 clickable = TRUE;
                 currentlyAnimatingTowards = FALSE;
 
+                hideExcess();
+
                 if (option[12]/*auto*/) {
                     // Stopping auto if clicked. And also continuing after X seconds of inactivity.
                     if (clicked) {
@@ -808,6 +809,48 @@
                 }
 
                 callQueuedAnimation();
+            }
+
+            var excessHasBeenHidden = false;
+            function hideExcess() {
+                var performanceMode = option[48]/*performanceMode*/;
+                if (excessHasBeenHidden || !performanceMode) {
+                    return;
+                }
+                if (!slidesContainer.is("div")) {
+                    return;
+                }
+                excessHasBeenHidden = TRUE;
+                for (var i = 0; i < totalSlides; i++) {
+                    var slide = slides[i];
+                    if (performanceMode === 2) {
+                        slide.css({position: "static"});
+                    }
+                    if (!((i >= currentSlide && i < currentSlide + option[7]/*slidecount*/) || (i + totalSlides >= currentSlide && i + totalSlides < currentSlide + option[7]/*slidecount*/))) {
+                        slide.hide();
+                    }
+                }
+                if (performanceMode === 2) {
+                    slidesContainer.css({
+                        display: "inline",
+                        position: "static"
+                    });
+                }
+            }
+
+            function showAll() {
+                if (!excessHasBeenHidden) {
+                    return;
+                }
+                excessHasBeenHidden = FALSE;
+                for (var i = 0; i < totalSlides; i++) {
+                    slides[i].css({position: "relative"}).show();
+                }
+                slidesContainer.css({
+                    display: "block",
+                    position: "relative"
+                });
+                adjustPositionTo(currentSlide);
             }
 
             // This function is called when i need a callback on the current element and it's continuous clones (if they are there).
@@ -1106,7 +1149,7 @@
                     lastDistance = distanceAbs;
 
                     if (option[15]/*continuous*/ && totalSlides >= numberOfVisibleSlides + 1) {
-                        // Moving everything to the right.
+                        // Moving everything to the right
                         var direction = 0;
                         if ((distance - baseDistance) < distanceToRightSlide) {
                             correctionWhenCalculatingWhereToMoveTouchDistance = FALSE;
@@ -1198,6 +1241,7 @@
                         goToAnotherSlide = FALSE;
                     }
 
+
                     var direction = distance < 0 ? NEXT_STRING : PREV_STRING;
 
                     if (!option[15]/*continuous*/) {
@@ -1211,6 +1255,7 @@
                             }
                         }
                     }
+
 
                     direction = direction == NEXT_STRING ? currentTouchSlide + 1 : currentTouchSlide - 1;
                     direction = mod(direction, totalSlides);
@@ -1277,8 +1322,9 @@
                             event = event.originalEvent;
                         }
 
+
                         if (!startedTouch) {
-                            if (type != startEvent) {
+                            if (type !== startEvent) {
                                 return;
                             }
 
@@ -1290,7 +1336,7 @@
                             var filter = option[42]/*touchHandle*/ || obj;
                             if (typeof filter === "string") {
                                 filter = stringTrim(filter);
-                                if (filter.charAt(0) == ">") {
+                                if (filter.charAt(0) === ">") {
                                     filter = $(filter.substr(1, filter.length), obj);
                                 }
                             }
@@ -1299,12 +1345,17 @@
 
                             if (!isTarget) {
                                 return;
-                            } else {
-                                startedTouch = TRUE;
+                            }
+
+                            startedTouch = TRUE;
+                            showAll();
+                            element.on([TOUCHMOVE, TOUCHEND, TOUCHCANCEL].join(" "), selector, dragFunction);
+                            if (option[44]/*mouseTouch*/) {
+                                element.on([MOUSEMOVE, MOUSEUP].join(" "), selector, dragFunction);
                             }
                         }
 
-                        if (type != endEvent1 && type != endEvent2) {
+                        if (type !== endEvent1 && type !== endEvent2) {
                             var x;
                             var y;
                             if (isMouseEvent) {
@@ -1316,7 +1367,8 @@
                                 y = touch.pageY;
                             }
 
-                            if (type == startEvent) {
+
+                            if (type === startEvent) {
                                 startX = x;
                                 startY = y;
 
@@ -1335,13 +1387,36 @@
                             prevX = x - startX;
                             prevY = y - startY;
                         } else {
+                            element.off([TOUCHMOVE, TOUCHEND, TOUCHCANCEL].join(" "), selector, dragFunction);
+                            if (option[44]/*mouseTouch*/) {
+                                element.off([MOUSEMOVE, MOUSEUP].join(" "), selector, dragFunction);
+                            }
+
                             touchEnd(prevX, prevY);
                             startedTouch = FALSE;
                         }
                     };
-                    bindAndRegisterOff(doc, [TOUCHSTART, TOUCHMOVE, TOUCHEND, TOUCHCANCEL].join(" "), dragFunction);
+
+                    var element;
+                    var selector;
+
+                    var filter = option[42]/*touchHandle*/ || obj;
+                    if (typeof filter === "string") {
+                        filter = stringTrim(filter);
+                        if (filter.charAt(0) === ">") {
+                            element = obj;
+                            selector = filter.substr(1, filter.length);
+                        } else {
+                            element = doc;
+                            selector = filter;
+                        }
+                    } else {
+                        element = filter;
+                    }
+
+                    bindAndRegisterOff(element, TOUCHSTART, dragFunction, selector);
                     if (option[44]/*mouseTouch*/) {
-                        bindAndRegisterOff(doc, [MOUSEDOWN, MOUSEMOVE, MOUSEUP].join(" "), dragFunction);
+                        bindAndRegisterOff(element, MOUSEDOWN, dragFunction, selector);
                     }
                 }
 
@@ -1459,7 +1534,10 @@
                 centerTargetSlideAdjusted(startSlide, adjustment);
             }
 
+
             function performAnimation(dir, speed, clicked, prevNext, skipPreCenterTargetSlide) {
+                showAll();
+
                 if (option[29]/*updateBefore*/) setCurrent(dir);
 
                 if (option[26]/*history*/ && clicked) win.location.hash = option[18]/*numerictext*/[dir];
@@ -1472,6 +1550,7 @@
                     fromSlides = fromSlides.add(slides[getRealPos(currentSlide + a)]);
                     toSlides = toSlides.add(slides[getRealPos(dir + a)]);
                 }
+
 
                 // Finding a "shortcut", used for calculating the offsets.
                 var diff = dir - currentSlide;
@@ -1546,7 +1625,7 @@
                         centerTargetSlideAfter(targetSlide);
                     }
 
-                    // Afteranimation.
+                    // afteranimation
                     aniCall(dir, TRUE);
                     if (option[10]/*responsive*/) {
                         adjustResponsiveLayout();
@@ -1584,7 +1663,7 @@
 
                 autoadjust(dir, overwritingSpeed);
                 callAsync(function () {
-                    // Beforeanimation.
+                    // beforeanimation
                     aniCall(dir, FALSE, TRUE, overwritingSpeed);
 
                     effect.call(baseSlider, currentAnimationObject);
@@ -1593,7 +1672,7 @@
 
             function stopAnimation() {
                 if (currentlyAnimating) {
-                    // Noinspection JSUnusedAssignment.
+                    //noinspection JSUnusedAssignment
                     animationWasInterrupted = TRUE;
                     // Doing it in this order isn't a problem in relation to the user-callbacks, since they are run in a setTimeout(callback, 0) anyway.
                     if (currentAnimationCallback) {
@@ -1601,6 +1680,7 @@
                     }
 
                     performCallbacks(currentAnimationObject.stopCallbacks);
+
 
                     var stopFunction = currentAnimation.stop;
                     if (stopFunction) {
@@ -1676,6 +1756,7 @@
                 stopAuto();
                 stopAnimation();
                 autoadjust(currentSlide, 0);
+                showAll();
                 destroyed = TRUE;
 
                 slideNumberBeforeDestroy = currentSlide;
@@ -1686,6 +1767,7 @@
                 if (controls) {
                     controls.remove();
                 }
+
 
                 reorderSlides(0);
                 adjustPositionTo(currentSlide);
@@ -1708,7 +1790,7 @@
                         var args = arguments;
                         callAsync(function () {
                             foo.apply(undefined, args);
-                        }); // Fixing a very special, special case.
+                        }); // Fixing a very special, special case
                         return;
                     }
                     publicDestroy();
@@ -1898,7 +1980,8 @@
             mouseTouch: TRUE, /* option[44]/*mouseTouch*/
             allowScroll: TRUE, /* option[45]/*allowScroll*/
             CSSease: SWING, /* option[46]/*CSSease*/
-            ajaxHasHTML: FALSE /* option[47]/*AjaxHasHTML*/
+            ajaxHasHTML: FALSE, /* option[47]/*AjaxHasHTML*/
+            performanceMode: 0 /* option[48]/*performanceMode*/ // 0: None. 1: Hide Excess Slides. 2: Hide Excess slides and reset style.
 
         };
     }
@@ -1907,15 +1990,16 @@
     /* Start animations.
      * A lot of the code here is an if-else-elseif nightmare. This is because it is smaller in JavaScript, and this thing needs to be small (when minimized).
      */
+
     var GROW_IN = "GrowIn";
     var GROW_OUT = "GrowOut";
     var ROUNDED = "Rounded";
     var FLY_IN = "FlyIn";
     var FLY_OUT = "FlyOut";
 
-    // Start by defining everything, the implementations are below.
+    // Start by defining everything, the implementations are below
     var normalEffectsPrefixObject = {
-        /*box: {
+        box: {
             Random: [
                 "",
                 GROW_IN,
@@ -1958,7 +2042,7 @@
                     ]
                 }
             ]
-        },*/
+        },
         fade: {
             "": fade,
             OutIn: fadeOutIn
@@ -2028,6 +2112,7 @@
         unzip: unzip
     };
 
+
     function parsePrefixedEffects(resultObject, effectsObject, prefix, generic, argumentsStack) {
         if (isFunction(effectsObject)) {
             if (generic) {
@@ -2062,6 +2147,7 @@
         }
     }
 
+
     var allEffects = {};
     parsePrefixedEffects(allEffects, genericEffectsPrefixObject, "", TRUE, []);
     parsePrefixedEffects(allEffects, normalEffectsPrefixObject, "", FALSE, []);
@@ -2070,6 +2156,7 @@
 
     // Saving it.
     $.fn.sudoSlider.effects = allEffects;
+
 
     // The implementations
     // dir: 0: UpRight, 1: DownRight: 2: DownLeft, 3: UpLeft
@@ -2092,7 +2179,7 @@
         boxTemplate(obj, direction, FALSE, TRUE, FALSE, 2, FALSE, reveal, rounded);
     }
 
-    // effect: 0: no grow, 1: growIn: 2: growInRounded, 3: growOut, 4: growOutRounded, 5: flyIn, 6: flyOut.
+    // effect: 0: no grow, 1: growIn: 2: growInRounded, 3: growOut, 4: growOutRounded, 5: flyIn, 6: flyOut
     function boxRandomTemplate(obj, effect) {
         var reveal = effect == 3 || effect == 4 || effect == 6;
         var roundedGrow = effect == 2 || effect == 4;
@@ -2100,7 +2187,7 @@
         boxTemplate(obj, FALSE, FALSE, effect > 0 && effect < 5, TRUE, 0, flyIn, reveal, roundedGrow);
     }
 
-    // SelectionAlgorithm: 0: Standard selection, 1: rain, 2: spiral.
+    // SelectionAlgorithm: 0: Standard selection, 1: rain, 2: spiral
     function boxTemplate(obj, reverse, reverseRows, grow, randomize, selectionAlgorithm, flyIn, reveal, roundedGrow) {
         var options = obj.options;
         var boxRows = options.boxrows;
@@ -2136,7 +2223,7 @@
 
         var boxesResult = [];
         if (selectionAlgorithm == 1) {
-            // Rain.
+            // Rain
             for (var cols = 0; cols < (boxCols * 2) + 1; cols++) {
                 var prevCol = cols;
                 var boxesResultLine = [];
@@ -2156,7 +2243,7 @@
             }
         } else if (selectionAlgorithm == 2) {
             // Spiral
-            // Algorithm borrowed from the Camera plugin by Pixedelic.com.
+            // Algorithm borrowed from the Camera plugin by Pixedelic.com
             var rows2 = boxRows / 2, x, y, z, n = reverse ? totalBoxes : -1;
             var negative = reverse ? -1 : 1;
             for (z = 0; z < rows2; z++) {
@@ -2229,6 +2316,7 @@
                                 adjustTop = reverse ? -goToHeight : goToHeight;
                             }
 
+
                             var flyDistanceFactor = 1.5;
 
                             if (reveal) {
@@ -2263,6 +2351,7 @@
                                 }
                             }
                         }
+
 
                         if (reveal) {
                             box.css({opacity: 1});
@@ -2353,7 +2442,7 @@
     function foldTemplate(obj, vertical, reverse, randomize, onlyFade, curtainEffect, upDownEffect, reveal) {
         var options = obj.options;
         var slides = options.slices;
-        var speed = options.speed / 2; // To make the actual time spent be equal to options.speed.
+        var speed = options.speed / 2; // To make the actual time spent be equal to options.speed
         var objSlider = obj.slider;
         var lazySlides = createLazyBoxes(obj, vertical ? slides : 1, vertical ? 1 : slides, !reveal);
         var slicesElement = $();
@@ -2452,6 +2541,7 @@
                 }
             }
 
+
             count++;
             schedule(makeCallback(animate, [
                     slice, {
@@ -2522,7 +2612,7 @@
             .css({opacity: 1})
             .appendTo(obj.slider);
         var both = box.add(innerBox);
-        both.hide(); // FF css animation fix.
+        both.hide(); // FF css animation fix
         if (vertical) {
             box.css({width: width});
             if (dir == 1) {
@@ -2557,11 +2647,7 @@
         var left = target.left;
         var top = target.top;
 
-        if (obj.options.usecss) {
-            animate(ul, {transform: "translate(" + left + "px, " + top + "px)"}, speed, FALSE, obj.callback, obj, TRUE);
-        } else {
-            animate(ul, {marginTop: top, marginLeft: left}, speed, FALSE, obj.callback, obj);
-        }
+        animate(ul, {marginTop: top, marginLeft: left}, speed, FALSE, obj.callback, obj);
     }
 
     function animate(elem, properties, speed, ease, callback, obj, doNotResetCss) {
@@ -2622,7 +2708,7 @@
             }
         };
 
-        if (speed < 20) { // If instant animation.
+        if (speed < 20) { // If instant animation
             elem.css(properties);
             callbackFunction();
             return;
@@ -2661,6 +2747,7 @@
         animate(obj.fromSlides, {opacity: 0.0001}, fadeoutspeed, FALSE, makeCallback(finishFadeAnimation, [obj, fadeSpeed]), obj);
     }
 
+
     function fade(obj) {
         finishFadeAnimation(obj, obj.options.speed);
     }
@@ -2693,6 +2780,7 @@
         }
         return dir;
     }
+
 
     function createLazyBoxes(obj, numberOfCols, numberOfRows, useToSlides) {
         var slider = obj.slider;
@@ -2745,6 +2833,7 @@
                 return box;
             });
         }
+
         return result;
     }
 
@@ -2865,23 +2954,22 @@
             }
             else if (that.complete === undefined) {
                 var src = that.src;
-                // Webkit hack from http://groups.google.com/group/jquery-dev/browse_thread/thread/eee6ab7b2da50e1f.
-                // Data uri bypasses webkit log warning (thx doug jones).
+                // webkit hack from http://groups.google.com/group/jquery-dev/browse_thread/thread/eee6ab7b2da50e1f
+                // data uri bypasses webkit log warning (thx doug jones)
                 that.src = "data:image/gif;base64,R0lGODlhAQABAIAAAAAAAP///ywAAAAAAQABAAACAUwAOw==";
                 that.src = src;
             }
         });
     }
 
-    // The minVersion is specified in an array, like [1, 8, 0] for 1.8.
-    // Partially copy-pasted from: https://gist.github.com/dshaw/652870.
+    // The minVersion is specified in an array, like [1, 8, 0] for 1.8.0
+    // Partially copy-pasted from: https://gist.github.com/dshaw/652870
     function minJQueryVersion(minVersion) {
         var version = $.fn.jquery.split(".");
         var length = version.length
-        for (var a = 0; a < length; a++) {
-            if (minVersion[a] && +version[a] < +minVersion[a]) {
-                return FALSE;
-            }
+        for (var i = 0; i < length; i++) {
+            if (+version[i] < +minVersion[i]) { return FALSE; }
+            if (+version[i] > +minVersion[i]) { return TRUE; }
         }
         return TRUE;
     }
@@ -3067,7 +3155,7 @@
         }
     };
 
-    // From this guy: https://github.com/rdallasgray/bez.
+    // From this guy: https://github.com/rdallasgray/bez
     // Inlined into my own script to make it shorter.
     function makeBezier(coOrdArray) {
         var encodedFuncName = "bez_" + coOrdArray.join("_").replace(/\./g, "p");
@@ -3107,7 +3195,8 @@
         }
         return encodedFuncName;
     }
+
 });
 // If you did just read the entire code, congrats.
-// Did you find a bug? I didn't, so plz tell me if you did. (https://github.com/webbiesdk/SudoSlider/issues).
+// Did you find a bug? I didn't, so plz tell me if you did. (https://github.com/webbiesdk/SudoSlider/issues)
 // You can use this fiddle: http://jsfiddle.net/32m7bhtn/ as a starting point if you want to create a snall test-case for me.
