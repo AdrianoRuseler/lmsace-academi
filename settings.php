@@ -44,4 +44,6 @@ if ($ADMIN->fulltree) {
     include(dirname(__FILE__) . '/settings/jumbotron.php');
     // Footer Settings.
     include(dirname(__FILE__) . '/settings/footer.php');
+    // Defaults of the Sophia portal.
+    \theme_academi\sitedefaults::apply($settings->get_tabs());
 }
