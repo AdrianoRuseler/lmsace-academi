@@ -254,7 +254,7 @@ class course_renderer extends \core_course_renderer {
 
         $output = '';
         $themeblocks = new \theme_academi\academi_blocks();
-        $beforelayout = [FRONTPAGEPROMOTEDCOURSE, FRONTPAGESITEFEATURES, FRONTPAGEMARKETINGSPOT];
+        $beforelayout = [FRONTPAGEPROMOTEDCOURSE, FRONTPAGESITEFEATURES, FRONTPAGEMARKETINGSPOT, FRONTPAGESITESTATS];
         $afterlayout = [FRONTPAGEJUMBOTRON];
         if (isloggedin() && !isguestuser() && isset($CFG->frontpageloggedin)) {
             $frontpagelayout = explode(",", $CFG->frontpageloggedin);
@@ -335,6 +335,14 @@ class course_renderer extends \core_course_renderer {
                     break;
                 case FRONTPAGEMARKETINGSPOT:
                     $output .= $themeblocks->marketingspot();
+                    break;
+                case FRONTPAGESITESTATS:
+                    $sitestats = $themeblocks->sitestats();
+                    if ($sitestats === '') {
+                        // Disabled: do not add the space between blocks.
+                        continue 2;
+                    }
+                    $output .= $sitestats;
                     break;
                 case FRONTPAGEJUMBOTRON:
                     $output .= $themeblocks->jumbotron();

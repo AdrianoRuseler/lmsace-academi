@@ -1,0 +1,63 @@
+{{!
+    This file is part of Moodle - http://moodle.org/
+
+    Moodle is free software: you can redistribute it and/or modify
+    it under the terms of the GNU General Public License as published by
+    the Free Software Foundation, either version 3 of the License, or
+    (at your option) any later version.
+
+    Moodle is distributed in the hope that it will be useful,
+    but WITHOUT ANY WARRANTY; without even the implied warranty of
+    MERCHANTABILITY or FITNESS FOR A PARTICULAR PURPOSE.  See the
+    GNU General Public License for more details.
+
+    You should have received a copy of the GNU General Public License
+    along with Moodle.  If not, see <http://www.gnu.org/licenses/>.
+}}
+{{!
+    @template theme_academi/sitestats
+
+    Front page site statistics block.
+
+    Context variables required for this template:
+    * title - Title of the block
+    * desc - Description of the block
+    * hasitems - Whether there are statistics to show
+    * items - List of statistics: key, icon (Font Awesome name), label and value
+    * showemptymessage - Whether to warn that no statistic is selected
+
+    Example context (json):
+    {
+        "title": "Site numbers",
+        "desc": "",
+        "hasitems": true,
+        "items": [
+            {"key": "users", "icon": "users", "label": "Users", "value": "6924"},
+            {"key": "courses", "icon": "server", "label": "Courses", "value": "47"},
+            {"key": "activities", "icon": "pencil", "label": "Activities", "value": "1219"}
+        ],
+        "showemptymessage": false
+    }
+}}
+{{#showemptymessage}}
+    <div class="custom-alert-block alert alert-warning">
+        {{#str}}blockemptymessage, theme_academi{{/str}}
+    </div>
+{{/showemptymessage}}
+{{#hasitems}}
+    <div class="site-stats" id="sitestats">
+        <div class="container">
+            {{#title}}<h2><b>{{title}}</b></h2>{{/title}}
+            {{#desc}}<p class="site-stats-desc">{{desc}}</p>{{/desc}}
+            <ul class="site-stats-list list-unstyled">
+                {{#items}}
+                    <li class="site-stat site-stat-{{key}}">
+                        <span class="site-stat-value">{{value}}</span>
+                        <i class="site-stat-icon fa fa-{{icon}}" aria-hidden="true"></i>
+                        <span class="site-stat-label">{{label}}</span>
+                    </li>
+                {{/items}}
+            </ul>
+        </div>
+    </div>
+{{/hasitems}}

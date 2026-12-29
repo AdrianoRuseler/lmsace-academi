@@ -131,6 +131,25 @@ class academi_blocks {
     }
 
     /**
+     * Return the html contents for the site statistics block.
+     * @return string
+     */
+    public function sitestats() {
+        global $OUTPUT, $PAGE;
+        if (!theme_academi_get_setting('sitestatsstatus')) {
+            return '';
+        }
+        $items = sitestats::export(explode(',', (string) theme_academi_get_setting('sitestatsitems')));
+        return $OUTPUT->render_from_template('theme_academi/sitestats', [
+            'title' => theme_academi_get_setting('sitestatstitle'),
+            'desc' => theme_academi_get_setting('sitestatsdesc'),
+            'hasitems' => !empty($items),
+            'items' => $items,
+            'showemptymessage' => empty($items) && (is_siteadmin() || $PAGE->user_is_editing()),
+        ]);
+    }
+
+    /**
      * Return the html contents for the Jumbotron block.
      * @return type|string
      */
