@@ -38,6 +38,8 @@ if ($ADMIN->fulltree) {
     include(dirname(__FILE__) . '/settings/sitefeatures.php');
     // Marketing spot settings.
     include(dirname(__FILE__) . '/settings/marketingspot.php');
+    // Site statistics settings.
+    include(dirname(__FILE__) . '/settings/sitestats.php');
     // Jumbotron Settings.
     include(dirname(__FILE__) . '/settings/jumbotron.php');
     // Footer Settings.

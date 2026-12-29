@@ -410,6 +410,32 @@ Use the provided image upload functionality to select and upload an image file. 
 
 ![media](https://github.com/lmsace/academi/assets/98076459/fede2144-1e10-4a0c-890e-199dd5dfda10)
 
+## Site Statistics
+
+This block shows numbers of the site on the front page, such as users, courses and activities, each one with an icon.
+
+**Activate block**
+
+This option enables you to manage the visibility of the site statistics block on the front page. It is disabled by default.
+
+**Title and Description**
+
+Text shown above the numbers. Both accept plain text or a language key, such as `lang:sitestatsdefault`.
+
+**Statistics to show**
+
+Select the numbers to show:
+
+- Users: users, active users (last 30 days), online users, new users (last 30 days), students, teachers, countries, cohorts
+- Courses: courses, course categories, enrolments, course completions, groups
+- Content: activities, resources, activities and resources, completed activities
+- Forum: forums, forum discussions, forum posts
+- Assignment: assignments, assignment submissions
+- Quiz: quizzes, quiz attempts, questions
+- Others: badges, badges awarded, blog posts, competencies
+
+Everyone who can see the front page can see the selected numbers. They are cached and updated every 10 minutes.
+
 ## Jumbotron
 
 The Jumbotron block in the "Academi" theme offers a chance to create a powerful initial impact and communicate the core of your site or organization. Its central placement makes it an excellent space for delivering concise, compelling, and visually appealing information.
