@@ -78,5 +78,7 @@ final class course_renderer_test extends \advanced_testcase {
         $this->assertStringContainsString('Course one', $html);
         $this->assertStringContainsString('Course two', $html);
         $this->assertStringNotContainsString('Course hidden', $html);
+        // Courses without an image show a generated one.
+        $this->assertSame(2, substr_count($html, 'class="generated-img"'));
     }
 }
