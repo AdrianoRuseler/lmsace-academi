@@ -1,82 +1,99 @@
-# Academi V5.3 source files
+# Academi theme for Moodle: Portal Sophia
 
-Academi - a responsive Moodle theme developed by LMSACE
+[![Moodle Plugin CI](https://github.com/AdrianoRuseler/lmsace-academi/actions/workflows/moodle-ci.yml/badge.svg?branch=MOODLE_503_STABLE)](https://github.com/AdrianoRuseler/lmsace-academi/actions/workflows/moodle-ci.yml)
 
-<div class="content">
-<div class="read-me">
+A responsive Moodle theme based on Boost. This is a fork of [Academi](https://github.com/lmsace/academi), by LMSACE, adapted for [Portal Sophia](https://sophia.ct.utfpr.edu.br), the free online course platform of UTFPR Curitiba.
 
-<h3>About Academi Moodle theme</h3>
+## What this fork adds
 
-<p>Academi is a professional responsive Moodle theme. It will make your online Moodle portal stand out from the crowd! </p>
+- **Brazilian Portuguese translation** in `lang/pt_br`.
+- **Site statistics**: a front page block with numbers such as users, courses and activities. There are 29 statistics to choose from, and they can also be shown on the login page.
+- **Portal Sophia defaults**: a new installation starts with the portal's colours, images, texts and custom CSS.
+- **Automated tests** for Moodle 5.3, PHP 8.4 and MariaDB 11.4.
 
-<ul>
-<li>Theme Demo URL : <a href="https://lmsacelab.com/m42/?theme=academi">Moodle Academi Theme</a></li>
+## Requirements
 
-<li>Theme Version : &nbsp; 5.3</li>
+| | Version |
+|---|---|
+| Moodle | 5.3 |
+| PHP | 8.3 or later (tested with 8.4) |
+| Theme release | v5.3 |
 
-<li>Relesed on : &nbsp; 17 October 2026</li>
+Use the `MOODLE_503_STABLE` branch.
 
-<li>Authors : &nbsp; LMSACE Dev Team</li>
+## Installation
 
-<li>Copyright &copy; 2015 onwards <a href="http://www.lmsace.com">www.lmsace.com</a></li>
+1. From the Moodle root folder, clone the theme into `public/theme/academi`:
 
-</ul>
+   ```bash
+   git clone -b MOODLE_503_STABLE https://github.com/AdrianoRuseler/lmsace-academi.git public/theme/academi
+   ```
 
-<h3>Supported moodle versions</h3>
+   If you download the ZIP file instead, rename the extracted folder to `academi`.
 
-<p>Compatible with Moodle 5.3 </p>
+2. Log in as an administrator and open **Site administration > Notifications** to finish the installation, or run:
 
-<h3>Supported browsers</h3>
+   ```bash
+   php admin/cli/upgrade.php
+   ```
 
-<p>IE9+ <br /><br />
-Recent versions of all modern browsers
-</p>
+3. Select Academi in **Site administration > Appearance > Themes**.
 
-<h3>Academi theme - Installation steps</h3>
+If visitors are sent to the login page instead of the front page, check that the **Enable Home** setting (`enablemyhome`) is on. It can be off in new Moodle 5.3 sites.
 
-<ul>
+## Updating
 
+```bash
+git -C public/theme/academi pull
+php admin/cli/upgrade.php
+php admin/cli/purge_caches.php
+```
 
-<li>Please unzip the downloaded theme zip file, you will get a folder 'academi'</li>
+Your saved settings are kept.
 
-<li>Copy folder 'academi' and put it into the theme folder of your Moodle system</li>
+## Settings
 
-<li>Next login as Site administrator</li>
+Open **Site administration > Appearance > Themes** and then the Academi settings. Each tab is described in [doc.md](doc.md).
 
-<li>Go to 'Site administration' -> 'Notifications', here on the 'Plugins check' page, you will see the academi theme in the listing.</li>
+### Site statistics
 
-<li>Click the "Upgrade Moodle database now" button displayed at the bottom of the page</li>
+In the **Site statistics** tab you can:
 
-<li>You will get a success message once the theme is installed successfully.</li>
+- turn the front page block on or off;
+- show the same numbers on the login page, in place of the default ones about Moodle;
+- choose which statistics to show.
 
-<li>By clicking the "Continue" button on the success page, you will get options to change the academi theme settings.</li>
+The numbers are updated every 10 minutes and are visible to everyone who can open these pages, even without logging in.
 
-<li>You can modify the settings later too :-)</li>
+### Portal Sophia defaults
 
-</ul>
+The default values and images are in these files:
 
+| File | Content |
+|---|---|
+| `classes/sitedefaults.php` | Default value of each setting and list of images |
+| `style/sitedefaults.css` | Default custom CSS |
+| `pix/home/` | Images |
 
-<h3>Steps to set academi theme as default theme for your Moodle system</h3>
+They apply only to new installations and to settings that have no saved value. To use this theme for another site, change these files before installing it, or change the settings afterwards.
 
-<ul>
+To go back to the defaults in a site that already has the theme, reinstall it. **This deletes all the current Academi settings and images of the site.**
 
-<li>Login as site administrator</li>
+```bash
+php admin/cli/uninstall_plugins.php --plugins=theme_academi --run
+# Put the theme files back in public/theme/academi if they were removed.
+php admin/cli/upgrade.php
+```
 
-<li>Go to Site administration -> Appearance -> Themes -> Theme selector</li>
+## Development
 
-<li>Click the "Change theme" button for device type as "Default"</li>
+The [Moodle Plugin CI](.github/workflows/moodle-ci.yml) workflow runs on pushes and pull requests to `MOODLE_503_STABLE`. It checks the coding style, templates, SCSS and JavaScript, and runs the PHPUnit tests in `tests/`.
 
-<li>It will list all the available themes for "Default device"</li>
+After changing files in `amd/src`, rebuild `amd/build` with Moodle's Grunt.
 
-<li>Then click the "Use theme" button on "Academi theme"</li>
+## Credits and license
 
-<li>Next, click the "Continue" button, that's it.</li>
+- Original theme: [LMSACE Dev Team](https://www.lmsace.com), copyright 2015 onwards. Contact: <info@lmsace.com>
+- Fork: [Adriano Ruseler](https://github.com/AdrianoRuseler)
 
-<li>Cheers, you have done it !!!</li>
-
-<li>If you need any support related to this theme, kindly send a mail to <a href="mailto:info@lmsace.com">info@lmsace.com</a></li>
-
-</ul>
-
-</div>
-</div>
+Licensed under the [GNU GPL v3 or later](https://www.gnu.org/licenses/gpl-3.0.html).
