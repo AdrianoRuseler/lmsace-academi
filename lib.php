@@ -268,6 +268,8 @@ function theme_academi_get_main_scss_content($theme) {
         // Fallback to default.
         $scss .= file_get_contents($CFG->dirroot . '/theme/academi/scss/preset/default.scss');
     }
+    // Style of the Sophia portal, after any preset so that it takes precedence.
+    $scss .= "\n@import 'sophia';\n";
     return $scss;
 }
 
