@@ -10,7 +10,7 @@
     }
     #page {
         .login-layout-left {
-            height: stretch;
+            height: stretch; // stylelint-disable-line csstree/validator
         }
         .login-layout-right {
             border-radius: 0;
