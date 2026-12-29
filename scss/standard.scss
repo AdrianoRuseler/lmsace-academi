@@ -2298,8 +2298,10 @@ select.form-control:focus {
     }
 }
 // Boost colours the expand/collapse arrow ($gray-900) with this long selector, so it is repeated in full to outrank it.
-[data-bs-theme="dark"] .path-grade-edit-tree .gradetree-wrapper .setup-grades.table tr.category td.column-name div a.toggle-category i {
-    color: $white;
+[data-bs-theme="dark"] .path-grade-edit-tree .gradetree-wrapper {
+    .setup-grades.table tr.category td.column-name div a.toggle-category i {
+        color: $white;
+    }
 }
 /* End of Gradebook */
 
