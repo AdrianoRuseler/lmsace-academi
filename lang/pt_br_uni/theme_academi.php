@@ -39,9 +39,9 @@ $string['mspot_offerdesc'] = '<p dir="ltr" style="text-align: center;">As discip
 <p dir="ltr" style="text-align: center;"><strong><a href="mailto:COTED-CT@UTFPR.EDU.BR" target="_blank" rel="noopener">Para mais informações, entre em contato com a equipe do Portal</a></strong></p>';
 $string['pcourses'] = 'Disciplinas em destaque';
 $string['pcoursesdesc'] = 'Informe os IDs das disciplinas em destaque separados por vírgulas. Deixe em branco para exibir todas as disciplinas visíveis.';
+$string['promoted_title'] = 'Disciplinas em Destaque';
 $string['promotedcoursesheading'] = 'Disciplinas em destaque';
-$string['promotedtitledefault'] = 'Disciplinas em Destaque';
-$string['promotedtitledesc'] = 'Título do bloco Disciplinas em destaque. O padrão, lang:promotedtitledefault, aparece no idioma de cada usuário. Você também pode escrever um texto próprio ou usar o filtro de conteúdo multilíngue para escrever um em cada idioma.';
+$string['promotedtitledesc'] = 'Título do bloco Disciplinas em destaque. O padrão, lang:promoted_title, aparece no idioma de cada usuário. Você também pode escrever um texto próprio ou usar o filtro de conteúdo multilíngue para escrever um em cada idioma.';
 $string['sitestats_categories'] = 'Categorias de disciplinas';
 $string['sitestats_coursecompletions'] = 'Conclusões de disciplina';
 $string['sitestats_courses'] = 'Disciplinas';

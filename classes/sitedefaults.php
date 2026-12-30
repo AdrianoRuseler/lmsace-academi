@@ -157,7 +157,7 @@ class sitedefaults {
             'slide8contFullwidth' => '',
             'slide8contentPosition' => 'topLeft',
             // Promoted courses.
-            'promotedtitle' => 'lang:promotedtitledefault',
+            'promotedtitle' => 'lang:promoted_title',
             'promotedcoursedesc' => '',
             // Site features.
             'sitefblockstatus' => '1',
@@ -189,7 +189,7 @@ class sitedefaults {
             'jumbotronbtntext' => 'lang:jumbotron_cotedbtn',
             'jumbotronbtnlink' => 'https://utfpr.curitiba.br/coted/',
             // Footer.
-            'copyright_footer' => 'lang:copyright_default',
+            'copyright_footer' => 'lang:footer_copyright',
             'footnote' => 'lang:footer_about',
             'footerbtitle2' => 'lang:footer_quicklinks',
             'infolink' => 'Portal UTFPR | http://portal.utfpr.edu.br/institucional' . "\n" .

@@ -109,5 +109,20 @@ function xmldb_theme_academi_upgrade($oldversion) {
         upgrade_plugin_savepoint(true, 2026101725, 'theme', 'academi');
     }
 
+    if ($oldversion < 2026101726) {
+        // The official language packs translate the keys of the original theme, and they take precedence over the theme.
+        // Use keys that only exist here.
+        $keys = [
+            'promotedtitle' => ['lang:promotedtitledefault', 'lang:promoted_title'],
+            'copyright_footer' => ['lang:copyright_default', 'lang:footer_copyright'],
+        ];
+        foreach ($keys as $name => [$old, $new]) {
+            if (trim(strip_tags((string) get_config('theme_academi', $name))) === $old) {
+                set_config($name, $new, 'theme_academi');
+            }
+        }
+        upgrade_plugin_savepoint(true, 2026101726, 'theme', 'academi');
+    }
+
     return true;
 }

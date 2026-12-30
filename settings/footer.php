@@ -57,7 +57,7 @@ $temp->add($setting);
 $name = 'theme_academi/copyright_footer';
 $title = get_string('copyright_footer', 'theme_academi');
 $description = '';
-$default = get_string('copyright_default', 'theme_academi');
+$default = get_string('footer_copyright', 'theme_academi');
 $setting = new admin_setting_configtext($name, $title, $description, $default);
 $temp->add($setting);
 
