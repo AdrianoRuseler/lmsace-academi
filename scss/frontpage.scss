@@ -1088,6 +1088,25 @@
                 color: $secondary;
             }
         }
+        // The names take a whole row, with up to 2 lines.
+        .course-card-stat-fullname,
+        .course-card-stat-shortname {
+            width: 100%;
+            strong {
+                white-space: normal;
+                overflow-wrap: anywhere;
+                overflow: hidden;
+                display: -webkit-box;
+                -webkit-box-orient: vertical;
+                -webkit-line-clamp: 2;
+            }
+        }
+        .course-card-stat-shortname strong {
+            font-size: 13px;
+            font-weight: normal;
+            color: $secondary;
+            -webkit-line-clamp: 1;
+        }
     }
     .course-card-withstats {
         .course-card-img:after {
