@@ -1055,6 +1055,29 @@
             }
         }
     }
+    // Without names, only the courses with a generated image show it, as a label over the image.
+    &.course-cards-nonames .course-card {
+        position: relative;
+        .course-card-name {
+            min-height: 0;
+            background: none;
+            // Room for the arrows at the sides.
+            padding: 10px 45px;
+            position: absolute;
+            inset: 0;
+            // Let clicks reach the link of the image.
+            pointer-events: none;
+            a {
+                max-width: 100%;
+                max-height: 100%;
+                background: rgba($primary, .9);
+                border-radius: 6px;
+                padding: 8px 14px;
+                overflow: hidden;
+                pointer-events: auto;
+            }
+        }
+    }
     .slick-arrow {
         width: 38px;
         text-indent: -999em;

@@ -59,7 +59,7 @@ $string['content_desc'] = 'Para definir o conteúdo deste bloco, digite-o como t
 $string['copyright_default'] = 'Copyright &copy; 2017 - Desenvolvido por <a href="http://lmsace.com">LMSACE.com</a>. Powered by <a href="https://moodle.org">Moodle</a>';
 $string['copyright_footer'] = 'Direitos autorais';
 $string['coursecardname'] = 'Exibir o nome do curso nos cartões';
-$string['coursecardname_desc'] = 'Exibe o nome abaixo da imagem de cada curso em Cursos disponíveis, no estilo carrossel, e em Cursos em destaque. Desative se as suas imagens já tiverem o nome do curso. Nesse caso, os cursos sem imagem mostrarão apenas o padrão gerado.';
+$string['coursecardname_desc'] = 'Exibe o nome abaixo da imagem de cada curso em Cursos disponíveis, no estilo carrossel, e em Cursos em destaque. Desative se as suas imagens já tiverem o nome do curso. Nesse caso, os cursos sem imagem mostram o nome sobre a imagem gerada.';
 $string['custom'] = 'Personalizado';
 $string['customcss'] = 'CSS personalizado';
 $string['customcssdesc'] = 'As regras CSS adicionadas a esta área de texto serão aplicadas a todas as páginas, facilitando a personalização deste tema.';

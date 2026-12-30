@@ -83,7 +83,7 @@ final class course_renderer_test extends \advanced_testcase {
     }
 
     /**
-     * The name on the course cards can be hidden, and it is escaped only once.
+     * The name on the course cards can be hidden if the course has an image, and it is escaped only once.
      */
     public function test_course_card_name(): void {
         global $CFG, $PAGE, $SITE;
@@ -91,7 +91,16 @@ final class course_renderer_test extends \advanced_testcase {
         $this->resetAfterTest();
         $this->setAdminUser();
 
-        $this->getDataGenerator()->create_course(['fullname' => 'Arts & Health']);
+        $course = $this->getDataGenerator()->create_course(['fullname' => 'Arts & Health']);
+        $this->getDataGenerator()->create_course(['fullname' => 'No image']);
+        get_file_storage()->create_file_from_pathname([
+            'contextid' => \context_course::instance($course->id)->id,
+            'component' => 'course',
+            'filearea' => 'overviewfiles',
+            'itemid' => 0,
+            'filepath' => '/',
+            'filename' => 'course.png',
+        ], $CFG->dirroot . '/theme/academi/pix/home/logo.png');
         $PAGE->set_url('/');
         $PAGE->set_course($SITE);
         $PAGE->force_theme('academi');
@@ -104,7 +113,8 @@ final class course_renderer_test extends \advanced_testcase {
 
             set_config('coursecardname', 0, 'theme_academi');
             $html = $renderer->$block();
-            $this->assertStringNotContainsString('course-card-name', $html);
+            $this->assertDoesNotMatchRegularExpression('~>\s*Arts &amp; Health\s*</a>~', $html);
+            $this->assertMatchesRegularExpression('~>\s*No image\s*</a>~', $html);
             // The link of the image still has a name.
             $this->assertStringContainsString('alt="Arts &amp; Health"', $html);
         }

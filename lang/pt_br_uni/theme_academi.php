@@ -29,7 +29,7 @@
 $string['availablecoursetype'] = 'Estilo de exibição das disciplinas disponíveis';
 $string['availablecoursetype_desc'] = 'Selecione um estilo de exibição para a lista de disciplinas disponíveis.';
 $string['coursecardname'] = 'Exibir o nome da disciplina nos cartões';
-$string['coursecardname_desc'] = 'Exibe o nome abaixo da imagem de cada disciplina em Disciplinas disponíveis, no estilo carrossel, e em Disciplinas em destaque. Desative se as suas imagens já tiverem o nome da disciplina. Nesse caso, as disciplinas sem imagem mostrarão apenas o padrão gerado.';
+$string['coursecardname_desc'] = 'Exibe o nome abaixo da imagem de cada disciplina em Disciplinas disponíveis, no estilo carrossel, e em Disciplinas em destaque. Desative se as suas imagens já tiverem o nome da disciplina. Nesse caso, as disciplinas sem imagem mostram o nome sobre a imagem gerada.';
 $string['learnanytimedesc'] = 'Aproveite nossas disciplinas on-line gratuitas, onde e quando quiser. Acesse o conteúdo das disciplinas no celular, tablet ou computador.';
 $string['pcourses'] = 'Disciplinas em destaque';
 $string['pcoursesdesc'] = 'Informe os IDs das disciplinas em destaque separados por vírgulas. Deixe em branco para exibir todas as disciplinas visíveis.';
