@@ -1,36 +1,13 @@
 // Style of the Sophia portal. It is loaded last, so it changes the style of the original theme.
 
-// Promoted courses: the image already has the course name, so the text is transparent.
-// Courses without an image show their name over the generated pattern.
+// Promoted courses
 .promoted-courses {
     text-align: center;
 }
-.promoted-courses .promatedcourse-slider .slider-item .course-box:before,
-.promoted-courses .promatedcourse-slider .slider-item .course-box .thumb:before {
-    background: transparent;
-}
-.promoted-courses .promatedcourse-slider .slider-item .course-box .thumb img {
+
+// Course cards: show the whole image, which often has the course name on it.
+.course-cards .course-card .course-card-img img:not(.generated-img) {
     object-fit: contain;
-}
-.promoted-courses .promatedcourse-slider .slider-item .course-box .thumb img.generated-img {
-    object-fit: cover;
-}
-.promoted-courses .promatedcourse-slider .slider-item .course-box:not(:has(img.generated-img)) .info h5 {
-    font-size: 60px;
-}
-.promoted-courses .promatedcourse-slider .slider-item .course-box:not(:has(img.generated-img)) .info a {
-    color: transparent;
-}
-.promoted-courses .promatedcourse-slider .slider-item .course-box:has(img.generated-img) .info h5 {
-    font-size: 1.25rem;
-}
-.promoted-courses .promatedcourse-slider .slider-item .course-box:has(img.generated-img) .info a {
-    display: inline-block;
-    max-width: 100%;
-    padding: 8px 14px;
-    border-radius: 6px;
-    background: rgba($primary, .9);
-    color: $white;
 }
 
 // Site features
@@ -53,18 +30,6 @@
 // Jumbotron
 .jumbotron-block .inner-wrap p {
     color: $white;
-}
-
-// Available courses
-.available-courses .available-block .course-slider .slick-slide .available-content .available-img {
-    height: 220px;
-}
-.available-courses .available-block .course-slider .slick-slide .available-content .available-img a,
-.available-courses .available-block .course-slider .slick-slide .available-content .available-img img {
-    object-fit: contain;
-}
-.available-courses .available-block .course-slider .slick-slide .available-content .available-img:after {
-    background: rgba($primary, .51);
 }
 
 // List of categories and courses

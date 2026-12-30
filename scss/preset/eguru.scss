@@ -111,49 +111,6 @@ body {
 }
 /* End of Header Main */
 
-/* Promoted Courses */
-.promoted-courses {
-    .promatedcourse-slider {
-        .slick-slide {
-            margin-left: 5px;
-        }
-        .slider-item .course-box {
-            min-height: 230px;
-            border-radius: 10px;
-            background-color: $primary;
-            overflow: hidden;
-            z-index: 0;
-            .thumb {
-                height: 160px;
-                margin: 15px;
-                a {
-                    width: 100%;
-                }
-                &:before {
-                    display: none;
-                }
-            }
-            &:after {
-                content: '';
-                width: 80%;
-                height: 50%;
-                position: absolute;
-                border-radius: 10px;
-                background: rgba(255, 255, 255, 0.2);
-                z-index: -1;
-                bottom: 0;
-                right: -80px;
-                transform: rotate(-55deg);
-            }
-            .info {
-                padding: 0;
-                margin: 0 15px 15px;
-            }
-        }
-    }
-}
-/* Promoted Courses */
-
 /* Site Features */
 .site-features.icon-block {
     .custom-site-expo .sitebox {

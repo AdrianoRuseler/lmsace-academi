@@ -143,30 +143,6 @@ h6 {
 }
 /* End of Site Features */
 
-/* Promoted Courses */
-.promoted-courses .promatedcourse-slider .slider-item .course-box {
-    &:before {
-        content: '';
-        width: 100%;
-        height: 100%;
-        border-radius: 10px;
-        background: $black_20;
-        position: absolute;
-        top: 0;
-        left: 0;
-        z-index: 1;
-    }
-    .info {
-        position: absolute;
-        top: 20px;
-        left: 20px;
-        right: 20px;
-        z-index: 1;
-    }
-}
-
-/* End of Promoted Courses */
-
 /* Marketing Spot */
 .marketing-spot {
     padding-bottom: 40px;
