@@ -81,4 +81,32 @@ final class course_renderer_test extends \advanced_testcase {
         // Courses without an image show a generated one.
         $this->assertSame(2, substr_count($html, 'class="generated-img"'));
     }
+
+    /**
+     * The name on the course cards can be hidden, and it is escaped only once.
+     */
+    public function test_course_card_name(): void {
+        global $CFG, $PAGE, $SITE;
+        require_once($CFG->dirroot . '/course/renderer.php');
+        $this->resetAfterTest();
+        $this->setAdminUser();
+
+        $this->getDataGenerator()->create_course(['fullname' => 'Arts & Health']);
+        $PAGE->set_url('/');
+        $PAGE->set_course($SITE);
+        $PAGE->force_theme('academi');
+        $PAGE->initialise_theme_and_output();
+        $renderer = new output\core\course_renderer($PAGE, RENDERER_TARGET_GENERAL);
+
+        foreach (['frontpage_available_courses', 'promoted_courses'] as $block) {
+            set_config('coursecardname', 1, 'theme_academi');
+            $this->assertMatchesRegularExpression('~>\s*Arts &amp; Health\s*</a>~', $renderer->$block());
+
+            set_config('coursecardname', 0, 'theme_academi');
+            $html = $renderer->$block();
+            $this->assertStringNotContainsString('course-card-name', $html);
+            // The link of the image still has a name.
+            $this->assertStringContainsString('alt="Arts &amp; Health"', $html);
+        }
+    }
 }

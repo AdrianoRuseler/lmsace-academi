@@ -963,168 +963,95 @@
             margin-bottom: 15px;
         }
     }
-    .promatedcourse-slider {
-        .slick-track {
-            display: flex;
-            gap: 0 15px;
-        }
-        > .slider-item {
-            display: none;
-        }
-        .slider-item .course-box {
-            position: relative;
-            &:before {
-                // Let clicks reach the link under it.
-                pointer-events: none;
-            }
-            .thumb {
-                height: 280px;
-                position: relative;
-                &:before {
-                    content: '';
-                    width: 100%;
-                    height: 100%;
-                    border-radius: 10px;
-                    background: $black_20;
-                    position: absolute;
-                    top: 0;
-                    left: 0;
-                    z-index: 0;
-                    // Let clicks reach the link under it.
-                    pointer-events: none;
-                }
-                a {
-                    width: 100%;
-                    height: 100%;
-                    display: inline-block;
-                    img {
-                        width: 100%;
-                        height: 100%;
-                        object-fit: cover;
-                        border-radius: 10px;
-                    }
-                }
-            }
-            .info {
-                padding: 10px;
-                a {
-                    color: $white;
-                    text-decoration: none;
-                }
-            }
-        }
-        .slick-dots {
-            text-align: center;
-            padding: 0;
-            margin-top: 30px;
-            margin-bottom: 0;
-            li {
-                line-height: 10px;
-                display: inline-block;
-                margin-right: 10px;
-                button {
-                    width: 10px;
-                    height: 10px;
-                    text-indent: -999em;
-                    padding: 0;
-                    border: 2px solid $primary;
-                    border-radius: 50%;
-                    background: none;
-                }
-                &.slick-active button {
-                    border: 2px solid $primary;
-                    background-color: $primary;
-                }
-            }
-        }
-    }
-}
-
-@media (max-width: 575px) {
-    .promoted-courses {
-        margin: 0 15px;
-        .promatedcourse-slider .slick-track {
-            gap: 0;
-        }
-    }
 }
 /* End of Promoted Courses */
 
 /* Available courses */
-.available-courses .available-block .course-slider {
+#frontpage-available-course-list:has(.course-cards) h2 {
+    text-align: center;
+}
+.available-courses {
     margin-top: 30px;
-    .available-content {
+    .container {
+        padding: 0;
+    }
+}
+
+@media (max-width: 991px) {
+    .available-courses .container {
+        max-width: none;
+    }
+}
+/* End of Available courses */
+
+/* Course cards, in the promoted and available courses */
+.course-cards {
+    // Until the slider starts.
+    > .course-card {
         display: none;
     }
-    .slick-slide {
-        margin: 0 7.5px;
-        .available-content {
-            display: block;
+    .slick-track {
+        display: flex;
+        .slick-slide {
+            // All the cards are as high as the highest one.
+            height: auto;
+            margin: 0 7.5px;
+            display: flex;
+            flex-direction: column;
+            flex-shrink: 0;
+        }
+    }
+    .course-card {
+        border-radius: 5px;
+        overflow: hidden;
+        .course-card-img {
+            height: 250px;
+            overflow: hidden;
             position: relative;
-            .available-img {
-                height: 250px;
-                overflow: hidden;
-                position: relative;
-                &:after {
-                    background: $white;
-                    content: "";
-                    // Let clicks reach the link under it.
-                    pointer-events: none;
-                    width: 50px;
-                    height: 130%;
-                    left: -115px;
-                    opacity: .2;
-                    position: absolute;
-                    top: -55px;
-                    z-index: 0;
-                    transform: rotate(35deg);
-                    transition: all 2s cubic-bezier(0.19, 1, 0.22, 1);
-                }
-                &:hover:after {
-                    width: 150%;
-                    height: 180%;
-                    top: -140px;
-                    left: -60px;
-                    z-index: 0;
-                    transition: all 2s cubic-bezier(0.19, 1, 0.22, 1);
-                }
-                a,
-                img {
-                    width: 100%;
-                    height: 100%;
-                    object-fit: cover;
-                    border-top-left-radius: 5px;
-                    border-top-right-radius: 5px;
-                }
-                // Generated patterns always fill the card, even if the custom CSS shows the course images in full.
-                img.generated-img {
-                    object-fit: cover;
-                }
+            // Shine when the pointer is over the image.
+            &:after {
+                background: $white;
+                content: "";
+                // Let clicks reach the link under it.
+                pointer-events: none;
+                width: 50px;
+                height: 130%;
+                left: -115px;
+                opacity: 0;
+                position: absolute;
+                top: -55px;
+                transform: rotate(35deg);
+                transition: all 2s cubic-bezier(0.19, 1, 0.22, 1);
             }
-            .available-info {
+            &:hover:after {
+                width: 150%;
+                height: 180%;
+                top: -140px;
+                left: -60px;
+                opacity: .2;
+            }
+            a,
+            img {
                 width: 100%;
-                min-height: 70px;
-                background: $primary;
-                border-bottom-left-radius: 5px;
-                border-bottom-right-radius: 5px;
-                padding: 0 20px;
-                display: flex;
-                align-items: center;
-                h6 {
-                    margin: 10px 0;
-                    a {
-                        color: $white;
-                    }
-                }
+                height: 100%;
+                display: block;
             }
-            &:hover {
-                .available-info {
-                    opacity: 1;
-                    &:before {
-                        width: 100%;
-                        transition: all 0.5s ease-in;
-                    }
-                }
+            img {
+                object-fit: cover;
+            }
+        }
+        .course-card-name {
+            min-height: 70px;
+            background: $primary;
+            padding: 10px 20px;
+            display: flex;
+            flex-grow: 1;
+            align-items: center;
+            justify-content: center;
+            text-align: center;
+            a {
+                color: $white;
+                overflow-wrap: anywhere;
             }
         }
     }
@@ -1133,7 +1060,9 @@
         text-indent: -999em;
         border-radius: 5px;
         position: absolute;
-        top: 40%;
+        // Half of the height of the image.
+        top: 125px;
+        transform: translateY(-50%);
         z-index: 1;
         &:hover {
             background-color: $secondary;
@@ -1149,37 +1078,77 @@
             left: -10px;
         }
         &.slick-next {
-            right: 0;
+            right: -10px;
             &:before {
                 content: '\f105';
             }
         }
     }
+    .slick-dots {
+        text-align: center;
+        padding: 0;
+        margin-top: 25px;
+        margin-bottom: 0;
+        li {
+            line-height: 10px;
+            display: inline-block;
+            margin: 5px;
+            button {
+                width: 10px;
+                height: 10px;
+                text-indent: -999em;
+                padding: 0;
+                border: 2px solid $primary;
+                border-radius: 50%;
+                background: none;
+            }
+            &.slick-active button {
+                background-color: $primary;
+            }
+        }
+    }
 }
 
-@media (max-width: 991px) {
-    .available-courses .available-block .container {
-        max-width: none;
+.dir-rtl .course-cards .slick-arrow {
+    &.slick-prev:before {
+        content: '\f105';
+    }
+    &.slick-next:before {
+        content: '\f104';
+    }
+}
+
+// Where there is room, keep the arrows out of the images.
+@media (min-width: 1300px) {
+    .course-cards .slick-arrow {
+        &.slick-prev {
+            left: -30px;
+        }
+        &.slick-next {
+            right: -30px;
+        }
     }
 }
 
 @media (max-width: 575px) {
-    .available-courses .available-block .course-slider {
-        padding: 0;
-        .slick-slide {
+    .promoted-courses {
+        margin: 0 15px;
+    }
+    .course-cards {
+        .slick-track .slick-slide {
             margin: 0;
-            .available-content .available-img:hover:after {
-                width: 80%;
-                height: 220%;
-                top: -180px;
-            }
         }
-        .slick-arrow.slick-prev {
-            left: 0;
+        .slick-arrow {
+            &.slick-prev {
+                left: 0;
+            }
+            &.slick-next {
+                right: 0;
+            }
         }
     }
 }
-/* End of Available courses */
+/* End of Course cards */
 
 /* Frontpage course category */
 .course_category_tree {

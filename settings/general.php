@@ -137,6 +137,14 @@ $choices = [
 $setting = new admin_setting_configselect($name, $title, $description, $default, $choices);
 $temp->add($setting);
 
+// Show the course name on the cards of the available and promoted courses.
+$name = 'theme_academi/coursecardname';
+$title = get_string('coursecardname', 'theme_academi');
+$description = get_string('coursecardname_desc', 'theme_academi');
+$default = YES;
+$setting = new admin_setting_configcheckbox($name, $title, $description, $default);
+$temp->add($setting);
+
 // Select the combo list box type option.
 $name = 'theme_academi/comboListboxType';
 $title = get_string('comboListboxType', 'theme_academi');

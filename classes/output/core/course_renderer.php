@@ -39,12 +39,12 @@ use context_course;
  */
 class course_renderer extends \core_course_renderer {
     /**
-     * Call the frontpage slider js.
-     * @param string $blockid
+     * Call the js of the course cards slider.
+     * @param string $blockid id of the block element.
      * @return void
      */
     public function include_frontslide_js($blockid) {
-        $this->page->requires->js_call_amd('theme_academi/frontpage', $blockid, []);
+        $this->page->requires->js_call_amd('theme_academi/frontpage', 'init', ["#$blockid .course-cards"]);
     }
 
 
@@ -88,16 +88,18 @@ class course_renderer extends \core_course_renderer {
             foreach ($courses as $course) {
                 $data[] = $this->available_coursebox($chelper, $course);
             }
-            $totalcourse = count($data);
-            $content .= $this->render_template('availablecourses', ['courses' => $data, 'totalavacount' => $totalcourse]);
+            $content .= $this->render_template('availablecourses', [
+                'courses' => $data,
+                'showname' => (bool) get_config('theme_academi', 'coursecardname'),
+            ]);
             $content .= \html_writer::end_tag('div');
-            $this->include_frontslide_js('availablecourses');
+            $this->include_frontslide_js('available-courses');
             return $content;
         }
     }
 
     /**
-     * Return contents for the available course block on the frontpage.
+     * Return the contents of a course card for the available and promoted courses.
      *
      * @param coursecat_helper $chelper course helper.
      * @param array $course course detials.
@@ -105,8 +107,8 @@ class course_renderer extends \core_course_renderer {
      * @return array $data available course data.
      */
     public function available_coursebox(\coursecat_helper $chelper, $course) {
-        $coursename = $chelper->get_course_formatted_name($course);
-        $data['name'] = $coursename;
+        // The template escapes the name.
+        $data['name'] = $chelper->get_course_formatted_name($course, ['escape' => false]);
         $data['link'] = new \moodle_url('/course/view.php', ['id' => $course->id]);
         $data += $this->get_course_image($course);
         return $data;
@@ -212,29 +214,21 @@ class course_renderer extends \core_course_renderer {
             }
 
             $fcourseids = $rcourseids;
-            $totalfcourse = count($fcourseids);
             if (!empty($fcourseids)) {
-                $i = 0;
+                $chelper = new \coursecat_helper();
                 foreach ($fcourseids as $courseid) {
                     $course = get_course($courseid);
-                    $courseurl = new moodle_url('/course/view.php', ['id' => $courseid]);
-
                     if ($course instanceof stdClass) {
                         $course = new \core_course_list_element($course);
                     }
 
-                    $info = $this->get_course_image($course);
-                    $info['courseurl'] = $courseurl;
-                    $info['coursename'] = $course->get_formatted_name();
-                    $info['active'] = ($i == 1) ? true : false;
-                    $blocks[] = $info;
-                    $i++;
+                    $blocks[] = $this->available_coursebox($chelper, $course);
                 }
             }
-            $template['totalfcourse'] = $totalfcourse;
         }
         $template['coursestatus'] = !empty($featuredids) ? true : false;
-        $template['courses'] = array_chunk($blocks, 5);
+        $template['courses'] = $blocks;
+        $template['showname'] = (bool) get_config('theme_academi', 'coursecardname');
         $template['promatedcourse'] = $pcoursestatus;
         $template['blockisempty'] = $blockisempty;
         if (!$blockisempty) {
@@ -243,7 +237,7 @@ class course_renderer extends \core_course_renderer {
         $template['promotedcontent'] = $promotedcontent;
         $template['promotedtitle'] = $promotedtitle;
         $template['promotedcoursedesc'] = $promotedcoursedesc;
-        $this->include_frontslide_js('promotedcourse');
+        $this->include_frontslide_js('promoted-courses');
         return $this->output->render_from_template("theme_academi/course_blocks", $template);
     }
 
