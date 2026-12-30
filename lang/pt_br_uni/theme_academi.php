@@ -30,7 +30,13 @@ $string['availablecoursetype'] = 'Estilo de exibição das disciplinas disponív
 $string['availablecoursetype_desc'] = 'Selecione um estilo de exibição para a lista de disciplinas disponíveis.';
 $string['coursecardname'] = 'Exibir o nome da disciplina nos cartões';
 $string['coursecardname_desc'] = 'Exibe o nome abaixo da imagem de cada disciplina em Disciplinas disponíveis, no estilo carrossel, e em Disciplinas em destaque. Desative se as suas imagens já tiverem o nome da disciplina. Nesse caso, as disciplinas sem imagem mostram o nome sobre a imagem gerada.';
+$string['feature_certificatedesc'] = 'Todas as nossas disciplinas têm certificado emitido pela Universidade Tecnológica Federal do Paraná. Para verificar a autenticidade de um certificado basta acessar o menu "Verificar Certificado" no rodapé da página.';
+$string['feature_freedesc'] = 'O Sophia nasceu com o propósito de ampliar o acesso à educação de qualidade, ao produzir e disponibilizar conteúdo para profissionais e estudantes por meio de disciplinas online gratuitas em diversas áreas do conhecimento';
+$string['footer_about'] = '<p>O Portal Sophia é uma plataforma de Curso Online Aberto e Massivo (MOOC) que oferece disciplinas de curta e média duração gratuitas, como alternativa de formação ao desenvolvimento rápido de competências para o trabalho.</p>';
 $string['learnanytimedesc'] = 'Aproveite nossas disciplinas on-line gratuitas, onde e quando quiser. Acesse o conteúdo das disciplinas no celular, tablet ou computador.';
+$string['mspot_offer'] = 'Gostaria de ofertar uma disciplina pelo SOPHIA?';
+$string['mspot_offerdesc'] = '<p dir="ltr" style="text-align: center;">As disciplinas são desenvolvidas ou coordenadas por professores da UTFPR e a submissão poderá ser por meio de editais específicos para o portal publicados pela Diretoria de Graduação e Educação Profissional DIRGRAD-CT, por meio de projetos de extensão, produtos educacionais produzidos em pesquisas de Mestrado e Doutorado de programas da UTFPR ou parceiros.</p>
+<p dir="ltr" style="text-align: center;"><strong><a href="mailto:COTED-CT@UTFPR.EDU.BR" target="_blank" rel="noopener">Para mais informações, entre em contato com a equipe do Portal</a></strong></p>';
 $string['pcourses'] = 'Disciplinas em destaque';
 $string['pcoursesdesc'] = 'Informe os IDs das disciplinas em destaque separados por vírgulas. Deixe em branco para exibir todas as disciplinas visíveis.';
 $string['promotedcoursesheading'] = 'Disciplinas em destaque';

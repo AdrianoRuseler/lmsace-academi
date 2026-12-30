@@ -73,5 +73,41 @@ function xmldb_theme_academi_upgrade($oldversion) {
         upgrade_plugin_savepoint(true, 2026101723, 'theme', 'academi');
     }
 
+    if ($oldversion < 2026101725) {
+        // The same for the default texts of the other blocks: setting => [md5 of the old text, language key].
+        $texts = [
+            'sitefblock1title' => ['e8f925b607e25493ac0da779bf06ecf1', 'feature_team'],
+            'sitefblock1content' => ['56be339fe4bd837637c484a9263169ba', 'feature_teamdesc'],
+            'sitefblock2title' => ['e5112f083d82547badd84b3de70d969a', 'feature_free'],
+            'sitefblock2content' => ['89f58ea3afe2ba91fba07cb06b474529', 'feature_freedesc'],
+            'sitefblock3title' => ['5ec4d5dff15fde5831b2717541647e39', 'feature_certificate'],
+            'sitefblock3content' => ['2e5e2d3a404f9d2557f007478c082e9f', 'feature_certificatedesc'],
+            'mspottitle' => ['206bbd187652057dcae51d6510244068', 'mspot_offer'],
+            'mspotcontent' => ['5eb1ad2b5429b2edba6f9074ac0de18f', 'mspot_offerdesc'],
+            'jumbotrondesc' => ['dc8aff3ad28459b540ad861155797ce3', 'jumbotron_coted'],
+            'jumbotronbtntext' => ['55290120ef5af0fdd24d87c08a1d85b7', 'jumbotron_cotedbtn'],
+            'copyright_footer' => ['1161c7b877cf9a4c84966f0cf0e47ce0', 'copyright_default'],
+            'footnote' => ['79c42c9df3e0ad199320b8641845d61c', 'footer_about'],
+            'footerbtitle2' => ['78e5d1213c3e4d15aa24ac0bfce34261', 'footer_quicklinks'],
+        ];
+        foreach ($texts as $name => [$hash, $key]) {
+            $text = trim(preg_replace('/\s+/u', ' ', (string) get_config('theme_academi', $name)));
+            if (md5(\core_text::strtolower($text)) === $hash) {
+                set_config($name, 'lang:' . $key, 'theme_academi');
+            }
+        }
+        // Only the text of the links in the footer, so that their addresses are kept.
+        $infolink = (string) get_config('theme_academi', 'infolink');
+        $newinfolink = preg_replace(
+            ['/^Termos de uso(?=\s*\|)/mu', '/^Política de Privacidade(?=\s*\|)/mu', '/^Verificar Certificado(?=\s*\|)/mu'],
+            ['lang:link_terms', 'lang:link_privacy', 'lang:link_certificate'],
+            $infolink
+        );
+        if ($newinfolink !== null && $newinfolink !== $infolink) {
+            set_config('infolink', $newinfolink, 'theme_academi');
+        }
+        upgrade_plugin_savepoint(true, 2026101725, 'theme', 'academi');
+    }
+
     return true;
 }

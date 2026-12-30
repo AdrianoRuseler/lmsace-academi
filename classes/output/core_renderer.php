@@ -59,7 +59,12 @@ class core_renderer extends \theme_boost\output\core_renderer {
      * @return string
      */
     public function footer_infolinks() {
-        $infolink = theme_academi_get_setting('infolink');
+        // The text of each link can be a language key.
+        $infolink = preg_replace_callback(
+            '/^([\s-]*)(lang:\w+)/m',
+            fn($matches) => $matches[1] . theme_academi_lang($matches[2]),
+            (string) theme_academi_get_setting('infolink')
+        );
         $menu = new custom_menu($infolink, current_language());
         $haslangmenu = $this->lang_menu() != '';
 

@@ -77,8 +77,16 @@ $string["expand"] = "Expanded";
 $string['favicon'] = 'Favicon';
 $string['favicon_desc'] = 'Here, you can upload a custom image (.ico or .png format) that the browser will show as the favicon of your Moodle website. <br> If no custom favicon is uploaded, the theme favicon will be used.';
 $string['fblock_statusdesc'] = 'If you wish to disable this block on footer section, uncheck the checkbox <i>Activate this block</i>.';
+$string['feature_certificate'] = 'CERTIFICATE VERIFICATION';
+$string['feature_certificatedesc'] = 'All our courses have a certificate issued by the Federal University of Technology - Paraná. To check that a certificate is authentic, use the "Verify certificate" link at the bottom of the page.';
+$string['feature_free'] = 'FREE ONLINE CONTENT';
+$string['feature_freedesc'] = 'Sophia was created to widen access to quality education, by producing and sharing content for professionals and students through free online courses in many areas of knowledge';
+$string['feature_team'] = 'TEAM OF SPECIALISTS';
+$string['feature_teamdesc'] = 'The content is written by UTFPR-CT professors. The learning materials and activities are designed to let students experience building their own knowledge';
 $string['fontsize'] = 'Content Font Size';
 $string['fontsize_desc'] = 'Change the font size of your site\'s content.';
+$string['footer_about'] = '<p>Portal Sophia is a Massive Open Online Course (MOOC) platform. It offers free short and medium-length courses, as an alternative way to quickly develop skills for work.</p>';
+$string['footer_quicklinks'] = 'QUICK LINKS';
 $string['footerbgOverlay'] = 'Footer Overlay Opacity';
 $string['footerbgOverlay_desc'] = 'To control the opacity level of the overlay in the footer block, use this option. The default value for this option is 0.4, which means the overlay will have a 40% opacity, allowing the content behind it to be partially visible.';
 $string['footerbgimg'] = 'Footer background Image';
@@ -120,6 +128,8 @@ support|https://moodle.org/support
 Moodle development|https://moodle.org/development
 Moodle Docs|http://docs.moodle.org|Moodle Docs
 Moodle.com|http://moodle.com/';
+$string['jumbotron_coted'] = 'COTED-CT supports teaching, research and outreach, for the university and for the wider community, through joint projects with state and city education departments and other civil society institutions, in the use of Information and Communication Technologies in Education.';
+$string['jumbotron_cotedbtn'] = 'Learn about COTED';
 $string['jumbotronbtnlink_desc'] = 'Enter the URL to set the link for the button of the "Jumbotron".';
 $string['jumbotronbtntarget_desc'] = 'Choose this option, whether the button link should be opened in a "Same" or "New" window on the "Jumbotron" block.';
 $string['jumbotronbtntext_desc'] = 'Enter the text for the first button of the "Jumbotron" block as plain text or multi-language support.';
@@ -128,6 +138,9 @@ $string['knowmore'] = 'Know More';
 $string['large'] = 'Large';
 $string['learnanytime'] = 'LEARN ANYTIME, ANYWHERE';
 $string['learnanytimedesc'] = 'Enjoy our free online courses, wherever you are and whenever you want. Access course content on mobile, tablet or desktop.';
+$string['link_certificate'] = 'Verify certificate';
+$string['link_privacy'] = 'Privacy policy';
+$string['link_terms'] = 'Terms of use';
 $string['loginbackgroundimage'] = 'Login page background image (left side)';
 $string['loginbackgroundimage_desc'] = 'Image displayed as the background on the left side of the login page. If there is no image, the default one of the Boost theme is used. This setting is shared with Boost.';
 $string['loginbg'] = 'Login page background image (right side)';
@@ -139,6 +152,9 @@ $string['media'] = 'Media';
 $string['medium'] = 'Medium';
 $string['moodlebased'] = 'Moodle based';
 $string['moodledefault'] = "Moodle default";
+$string['mspot_offer'] = 'Would you like to offer a course on SOPHIA?';
+$string['mspot_offerdesc'] = '<p dir="ltr" style="text-align: center;">Courses are developed or coordinated by UTFPR professors. They can be submitted through the calls for proposals for the portal, published by the Directorate of Undergraduate and Professional Education (DIRGRAD-CT), or as outreach projects or educational products from Master\'s and Doctoral research in programs of UTFPR or its partners.</p>
+<p dir="ltr" style="text-align: center;"><strong><a href="mailto:COTED-CT@UTFPR.EDU.BR" target="_blank" rel="noopener">For more information, contact the Portal team</a></strong></p>';
 $string['mspotdesc'] = '<p> Ipsum in aspernatur ut possimus sint. Quia omnis est occaecati possimus ea. Quas molestiae perspiciatis occaecati qui rerum. Deleniti quod porro sed quisquam saepe. Numquam mollitia recusandae non ad at et a. </p> <p> Ad vitae recusandae odit possimus. Quaerat cum ipsum corrupti. Odit qui asperiores ea corporis deserunt veritatis quidem expedita perferendis. Qui rerum eligendi ex doloribus quia sit. Porro rerum eum eum. </p> <p> Ad vitae recusandae odit possimus. Quaerat cum ipsum corrupti. Odit qui asperiores ea corporis deserunt veritatis quidem expedita perferendis.</p>';
 $string['mspotdescription_desc'] = 'To set the content for the this block, enter the block content as plain text or use the "lang" prefix followed by the appropriate "language_key" for multi-lingual support. You can find the theme language keys for multi-lingual support in the "/theme/academi/lang/en/theme_academi.php" file.<br><br> Whatever you add to this textarea will be displayed in the Marketing Spot block in front page. <b style="color: red;">Important: Use html div tag with style="display:none" before adding the iframe as shown in the default value</b>';
 $string['mspotheading'] = 'Marketing Spot';
