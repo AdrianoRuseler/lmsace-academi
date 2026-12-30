@@ -90,7 +90,7 @@ class course_renderer extends \core_course_renderer {
             }
             $content .= $this->render_template('availablecourses', [
                 'courses' => $data,
-                'showname' => (bool) get_config('theme_academi', 'coursecardname'),
+                'hidenames' => !get_config('theme_academi', 'coursecardname'),
             ]);
             $content .= \html_writer::end_tag('div');
             $this->include_frontslide_js('available-courses');
@@ -111,6 +111,8 @@ class course_renderer extends \core_course_renderer {
         $data['name'] = $chelper->get_course_formatted_name($course, ['escape' => false]);
         $data['link'] = new \moodle_url('/course/view.php', ['id' => $course->id]);
         $data += $this->get_course_image($course);
+        // Without the name, nothing would identify a course that only has a generated image.
+        $data['showname'] = $data['generatedimg'] || get_config('theme_academi', 'coursecardname');
         return $data;
     }
 
@@ -228,7 +230,7 @@ class course_renderer extends \core_course_renderer {
         }
         $template['coursestatus'] = !empty($featuredids) ? true : false;
         $template['courses'] = $blocks;
-        $template['showname'] = (bool) get_config('theme_academi', 'coursecardname');
+        $template['hidenames'] = !get_config('theme_academi', 'coursecardname');
         $template['promatedcourse'] = $pcoursestatus;
         $template['blockisempty'] = $blockisempty;
         if (!$blockisempty) {

@@ -59,7 +59,7 @@ $string['content_desc'] = 'To set the content for the this block, enter the bloc
 $string['copyright_default'] = 'Copyright &copy; 2017 - Developed by <a href="http://lmsace.com">LMSACE.com</a>. Powered by <a href="https://moodle.org">Moodle</a>';
 $string['copyright_footer'] = 'Copyright';
 $string['coursecardname'] = 'Show the course name on the cards';
-$string['coursecardname_desc'] = 'Show the name below the image of each course in the available courses, with the carousel style, and in the promoted courses. Turn it off if your images already have the course name. Courses without an image will then show only the generated pattern.';
+$string['coursecardname_desc'] = 'Show the name below the image of each course in the available courses, with the carousel style, and in the promoted courses. Turn it off if your images already have the course name. Courses without an image then show the name over the generated image.';
 $string['custom'] = "Custom";
 $string['customcss'] = 'Custom CSS';
 $string['customcssdesc'] = 'Whatever CSS rules you add to this textarea will be reflected in every page, making for easier customization of this theme.';

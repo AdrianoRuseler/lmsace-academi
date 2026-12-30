@@ -21,18 +21,19 @@
 
     Example context (json):
     {
-        "showname": true,
+        "hidenames": false,
         "courses": [
             {
                 "name": "Course one",
                 "link": "https://example.com/course/view.php?id=2",
                 "imgurl": "https://example.com/course.png",
-                "generatedimg": false
+                "generatedimg": false,
+                "showname": true
             }
         ]
     }
 }}
-<div class="course-cards">
+<div class="course-cards{{#hidenames}} course-cards-nonames{{/hidenames}}">
     {{#courses}}
         <div class="course-card">
             <div class="course-card-img">
