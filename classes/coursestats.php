@@ -33,6 +33,9 @@ class coursestats {
 
     /** @var string[][] Statistic key => [Font Awesome icon name, language key], in display order. */
     protected const STATS = [
+        // Names, which take a whole row.
+        'fullname' => ['', 'coursestats_fullname'],
+        'shortname' => ['', 'coursestats_shortname'],
         // Participants.
         'enrolled' => ['users', 'coursestats_enrolled'],
         'students' => ['user-graduate', 'sitestats_students'],
@@ -57,6 +60,9 @@ class coursestats {
         'startdate' => ['calendar-day', 'coursestats_startdate'],
         'enddate' => ['calendar-check', 'coursestats_enddate'],
     ];
+
+    /** @var string[] Keys of the names. */
+    protected const NAMES = ['fullname', 'shortname'];
 
     /** @var string[] Statistic key => activity module that must be installed. */
     protected const REQUIREDMODULES = [
@@ -103,20 +109,45 @@ class coursestats {
      *
      * @param int[] $courseids
      * @param string[] $keys statistics to show. Unknown or unavailable ones are ignored.
-     * @return array[][] course id => list of items with key, icon, label and value.
+     * @return array[][] course id => list of items with key, icon, label, value and isname.
      */
     public static function export(array $courseids, array $keys): array {
         $options = array_slice(array_intersect_key(self::get_options(), array_flip($keys)), 0, self::MAX, true);
         $items = array_fill_keys($courseids, []);
         foreach ($options as $key => $label) {
-            foreach (self::get_values($key, $courseids) as $courseid => $value) {
-                $value = self::format_value($key, $value);
+            $isname = in_array($key, self::NAMES, true);
+            $values = $isname ? self::get_names($key, $courseids) : self::get_values($key, $courseids);
+            foreach ($values as $courseid => $value) {
+                $value = $isname ? $value : self::format_value($key, $value);
                 if ($value !== '') {
-                    $items[$courseid][] = ['key' => $key, 'icon' => self::STATS[$key][0], 'label' => $label, 'value' => $value];
+                    $items[$courseid][] = [
+                        'key' => $key,
+                        'icon' => self::STATS[$key][0],
+                        'label' => $label,
+                        'value' => $value,
+                        'isname' => $isname,
+                    ];
                 }
             }
         }
         return $items;
+    }
+
+    /**
+     * Names of the courses. The template escapes them.
+     *
+     * @param string $key fullname or shortname.
+     * @param int[] $courseids
+     * @return string[] course id => name.
+     */
+    protected static function get_names(string $key, array $courseids): array {
+        global $DB;
+        $names = $DB->get_records_list('course', 'id', $courseids, '', 'id, fullname, shortname');
+        return array_map(fn($course) => format_string(
+            $course->$key,
+            true,
+            ['context' => \context_course::instance($course->id), 'escape' => false]
+        ), $names);
     }
 
     /**

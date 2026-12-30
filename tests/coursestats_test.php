@@ -31,10 +31,12 @@ final class coursestats_test extends \advanced_testcase {
      */
     public function test_all_options_can_be_counted(): void {
         $this->resetAfterTest();
-        $id = (int) $this->getDataGenerator()->create_course()->id;
+        $id = (int) $this->getDataGenerator()->create_course(['startdate' => time(), 'enddate' => time() + DAYSECS])->id;
         foreach (coursestats::get_options() as $key => $name) {
             $this->assertNotEmpty($name);
-            $this->assertSame([$id], array_keys(coursestats::get_values($key, [$id])), $key);
+            $items = coursestats::export([$id], [$key]);
+            $this->assertSame([$key], array_column($items[$id], 'key'));
+            $this->assertSame($name, $items[$id][0]['label']);
         }
     }
 
@@ -92,6 +94,17 @@ final class coursestats_test extends \advanced_testcase {
         $this->assertSame([], $keys(['']));
         $this->assertCount(coursestats::MAX, $keys(array_keys(coursestats::get_options())));
         $this->assertSame([], coursestats::export([], ['students']));
+    }
+
+    /**
+     * The names come first and are not escaped, because the template does it.
+     */
+    public function test_names(): void {
+        $this->resetAfterTest();
+        $course = $this->getDataGenerator()->create_course(['fullname' => 'Arts & Health', 'shortname' => 'A&H']);
+        $items = coursestats::export([$course->id], ['students', 'shortname', 'fullname'])[$course->id];
+        $this->assertSame(['Arts & Health', 'A&H', '0'], array_column($items, 'value'));
+        $this->assertSame([true, true, false], array_column($items, 'isname'));
     }
 
     /**

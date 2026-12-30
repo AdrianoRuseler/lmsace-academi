@@ -31,7 +31,8 @@
                 "showname": true,
                 "hasstats": true,
                 "stats": [
-                    {"key": "students", "icon": "user-graduate", "label": "Students", "value": "25"}
+                    {"key": "fullname", "icon": "", "label": "Course name", "value": "Course one", "isname": true},
+                    {"key": "students", "icon": "user-graduate", "label": "Students", "value": "25", "isname": false}
                 ]
             }
         ]
@@ -47,9 +48,15 @@
                 {{#hasstats}}
                     <ul class="course-card-stats list-unstyled">
                         {{#stats}}
-                            <li class="course-card-stat">
-                                <strong><i class="fa fa-{{icon}}" aria-hidden="true"></i> {{value}}</strong>
-                                <span>{{label}}</span>
+                            <li class="course-card-stat{{#isname}} course-card-stat-{{key}}{{/isname}}">
+                                {{#isname}}
+                                    <span class="visually-hidden">{{label}}</span>
+                                    <strong>{{value}}</strong>
+                                {{/isname}}
+                                {{^isname}}
+                                    <strong><i class="fa fa-{{icon}}" aria-hidden="true"></i> {{value}}</strong>
+                                    <span>{{label}}</span>
+                                {{/isname}}
                             </li>
                         {{/stats}}
                     </ul>

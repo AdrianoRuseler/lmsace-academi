@@ -446,6 +446,7 @@ Everyone who can see the front page or the login page can see the selected numbe
 
 Select up to 6 items to show when the pointer is over a card of the available courses (carousel style) or of the promoted courses:
 
+- Names: course name and short name, at the top, each in a whole row
 - Participants: participants, students, teachers, new enrolments (30 days), active (30 days), groups
 - Completion: completions, completion rate of the current students, badges
 - Content: sections, activities, resources, activities and resources, assignments, quizzes, forums, forum posts

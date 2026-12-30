@@ -31,6 +31,7 @@ $string['availablecoursetype_desc'] = 'Selecione um estilo de exibição para a 
 $string['cachedef_coursestats'] = 'Estatísticas dos cartões das disciplinas';
 $string['coursecardname'] = 'Exibir o nome da disciplina nos cartões';
 $string['coursecardname_desc'] = 'Exibe o nome abaixo da imagem de cada disciplina em Disciplinas disponíveis, no estilo carrossel, e em Disciplinas em destaque. Desative se as suas imagens já tiverem o nome da disciplina. Nesse caso, as disciplinas sem imagem mostram o nome sobre a imagem gerada.';
+$string['coursestats_fullname'] = 'Nome da disciplina';
 $string['coursestatsheading'] = 'Estatísticas da disciplina';
 $string['coursestatsitems'] = 'Estatísticas sobre os cartões das disciplinas';
 $string['coursestatsitems_desc'] = 'Selecione até {$a} itens para exibir quando o mouse passar sobre um cartão de Disciplinas disponíveis, no estilo carrossel, ou de Disciplinas em destaque. Sem nada selecionado, os cartões não mudam. Os números ficam visíveis para todos que têm acesso à página inicial e são atualizados a cada 10 minutos. Em telas de toque eles não aparecem, porque o toque abre a disciplina.';
