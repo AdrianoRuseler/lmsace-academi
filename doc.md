@@ -454,6 +454,10 @@ Select up to 6 items to show when the pointer is over a card of the available co
 
 If nothing is selected, the cards do not change. The numbers are not shown on touch screens, where a tap opens the course.
 
+**Background opacity**
+
+Opacity of the background of these statistics, from 0% (no background) to 100% (the image is hidden). The default is 90%.
+
 ## Jumbotron
 
 The Jumbotron block in the "Academi" theme offers a chance to create a powerful initial impact and communicate the core of your site or organization. Its central placement makes it an excellent space for delivering concise, compelling, and visually appealing information.

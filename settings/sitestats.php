@@ -90,4 +90,17 @@ $setting = new \theme_academi\admin_setting_limitedcheckboxes(
     \theme_academi\coursestats::MAX
 );
 $temp->add($setting);
+
+// Opacity of the background of the course statistics.
+$name = 'theme_academi/coursestatsopacity';
+$title = get_string('coursestatsopacity', 'theme_academi');
+$description = get_string('coursestatsopacity_desc', 'theme_academi');
+$default = 90;
+$choices = [];
+foreach (range(0, 100, 10) as $percent) {
+    $choices[$percent] = get_string('percents', 'moodle', $percent);
+}
+$setting = new admin_setting_configselect($name, $title, $description, $default, $choices);
+$setting->set_updatedcallback('theme_reset_all_caches');
+$temp->add($setting);
 $settings->add($temp);
