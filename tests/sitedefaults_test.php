@@ -52,4 +52,15 @@ final class sitedefaults_test extends \advanced_testcase {
         sitedefaults::install_images();
         $this->assertSame('/custom.png', get_config('theme_academi', 'logo'));
     }
+
+    /**
+     * Every default value that is a language key has its string.
+     */
+    public function test_language_keys(): void {
+        $keys = preg_filter('/^lang:/', '', sitedefaults::get());
+        $this->assertArrayHasKey('slide1caption', $keys);
+        foreach ($keys as $name => $key) {
+            $this->assertTrue(get_string_manager()->string_exists($key, 'theme_academi'), $name);
+        }
+    }
 }
