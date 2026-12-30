@@ -46,5 +46,32 @@ function xmldb_theme_academi_upgrade($oldversion) {
         upgrade_plugin_savepoint(true, 2026101722, 'theme', 'academi');
     }
 
+    if ($oldversion < 2026101723) {
+        // The same for the default texts of the slides. The key is the md5 of the old text, with single spaces and in lower case.
+        $keys = [
+            '6bf72b351c2d1621caf79ef386a97d8f' => 'slide_newcourses',
+            'e4cba93e51d523062038332bcaa92a3f' => 'slide_allcourses',
+            'e2850870f1ee2d84f725c5d0125c35bb' => 'slide_exactsciences',
+            'f74531ba54cfbb246f2baba16b481e15' => 'slide_languagesarts',
+            '8a36f99e0767e5fd3cc9e5228d39e6c1' => 'slide_education',
+            'a18678ead48e8a9442e93cc23a583494' => 'slide_portal',
+            'f24afecc1527bbba11410ec1246d301c' => 'slide_history',
+            '8408da2d5944bb544d28583ec90375de' => 'slide_anytime',
+            'c4dd0ad744579c05e555a1118f9f07e8' => 'slide_utfprsite',
+            '206bbd187652057dcae51d6510244068' => 'slide_offer',
+            '3e5499eadab314d5fda1926fb37bf990' => 'slide_offerhow',
+        ];
+        for ($i = 1; $i <= 8; $i++) {
+            foreach (['caption', 'desc', 'btntext'] as $field) {
+                $text = trim(preg_replace('/\s+/u', ' ', (string) get_config('theme_academi', "slide$i$field")));
+                $hash = md5(\core_text::strtolower($text));
+                if (isset($keys[$hash])) {
+                    set_config("slide$i$field", 'lang:' . $keys[$hash], 'theme_academi');
+                }
+            }
+        }
+        upgrade_plugin_savepoint(true, 2026101723, 'theme', 'academi');
+    }
+
     return true;
 }
