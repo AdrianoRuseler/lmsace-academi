@@ -226,18 +226,13 @@ function theme_academi_get_setting($setting, $format = true) {
  * @return string
  */
 function theme_academi_lang($key = '') {
-    $pos = strpos($key, 'lang:');
-    if ($pos !== false) {
-        [$l, $k] = explode(':', $key);
-        if (get_string_manager()->string_exists($k, 'theme_academi')) {
-            $v = get_string($k, 'theme_academi');
-            return $v;
-        } else {
-            return $key;
+    // The text editor of some settings puts the key in a paragraph.
+    if (preg_match('/^lang:(\w+)$/', trim(strip_tags((string) $key)), $matches)) {
+        if (get_string_manager()->string_exists($matches[1], 'theme_academi')) {
+            return get_string($matches[1], 'theme_academi');
         }
-    } else {
-        return $key;
     }
+    return $key;
 }
 
 /**

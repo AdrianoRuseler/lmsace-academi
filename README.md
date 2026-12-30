@@ -12,7 +12,7 @@ A responsive Moodle theme based on Boost. This is a fork of [Academi](https://gi
 - **Generated course images**: in the available and promoted courses, a course without an image shows the same pattern as in the dashboard.
 - **Course cards**: the available and promoted courses use the same card, with arrows and page buttons. The course name can be hidden in the **General** tab, with **Show the course name on the cards**. Courses without an image then show it over the generated image.
 - **Dashboard cards**: the course overview, in the dashboard and in **My courses**, uses the size of the home page cards.
-- **Translated defaults**: the default title of the promoted courses and the default texts of the slides follow the language of each user.
+- **Translated defaults**: the default texts of the home page and the footer follow the language of each user. To change one, write your own text in the setting, or edit the string in **Site administration > Language > Language customisation**.
 - **Login background**: upload an image in the **General** tab, with **Login page background image (left side)**. Without one, the image of the Boost theme is used.
 - **Automated tests** for Moodle 5.3, PHP 8.4 and MariaDB 11.4.
 

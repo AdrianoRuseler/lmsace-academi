@@ -164,61 +164,39 @@ class sitedefaults {
             'sitefeaturetitle' => '',
             'sitefeaturedesc' => '',
             'numberofsitefeature' => '3',
-            'sitefblock1title' => 'EQUIPE DE ESPECIALISTAS',
-            'sitefblock1content' => 'Os conteúdos são de autoria dos professores da UTFPR-CT. Os materiais ' .
-                'didáticos e as atividades ' .
-                'são desenvolvidos para proporcionar ao estudante a experiência de construção do próprio ' .
-                'conhecimento',
+            'sitefblock1title' => 'lang:feature_team',
+            'sitefblock1content' => 'lang:feature_teamdesc',
             'sitefblock1icon' => 'star',
-            'sitefblock2title' => 'CONTEÚDO ONLINE E GRATUITO',
-            'sitefblock2content' => 'O Sophia nasceu com o propósito de ampliar o acesso à educação de qualidade, ao produzir e ' .
-                'disponibilizar conteúdo para profissionais e estudantes por meio de cursos online gratuitos em ' .
-                'diversas áreas do conhecimento',
-            'sitefblock3title' => 'VERIFICAÇÃO DO CERTIFICADO',
-            'sitefblock3content' => 'Todos os nossos cursos têm certificado emitido pela Universidade Tecnológica ' .
-                'Federal do Paraná. ' .
-                'Para verificar a autenticidade de um certificado basta acessar o menu "Verificar Certificado" ' .
-                'no rodapé da página.',
+            'sitefblock2title' => 'lang:feature_free',
+            'sitefblock2content' => 'lang:feature_freedesc',
+            'sitefblock3title' => 'lang:feature_certificate',
+            'sitefblock3content' => 'lang:feature_certificatedesc',
             'sitefblock3icon' => 'id-card-o',
             'sitefblock1url' => '',
             'sitefblock2url' => '',
             'sitefblock3url' => '',
             // Marketing spot.
             'mspotstatus' => '1',
-            'mspottitle' => 'Gostaria de ofertar um curso pelo SOPHIA?',
+            'mspottitle' => 'lang:mspot_offer',
             'mspotdesc' => '',
-            'mspotcontent' => '<p dir="ltr" style="text-align: center;">Os cursos são desenvolvidos ou Coordenados por ' .
-                'professores da UTFPR e a submissão poderá ser por meio de editais específicos para o portal ' .
-                'publicados pela Diretoria de Graduação e Educação Profissional DIRGRAD-CT, por meio de projetos ' .
-                'de extensão, produtos educacionais produzidos em pesquisas de Mestrado e Doutorado de programas ' .
-                'da UTFPR ou parceiros.</p>' . "\n" .
-                '<p dir="ltr" style="text-align: center;"><strong><a href="mailto:COTED-CT@UTFPR.EDU.BR" ' .
-                'target="_blank" rel="noopener">Para mais informações, entre em contato com a equipe do ' .
-                'Portal</a></strong></p>',
+            'mspotcontent' => 'lang:mspot_offerdesc',
             // Site statistics.
             'sitestatsstatus' => '1',
             // Jumbotron.
             'jumbotronstatus' => '1',
             'jumbotrontitle' => '',
-            'jumbotrondesc' => 'A COTED-CT constitui uma unidade de apoio ao ensino, pesquisa e extensão, à comunidade interna ' .
-                'e externa mediante parcerias em projetos com as secretarias de educação estadual e municipal e ' .
-                'outras instituições da sociedade civil, na área de utilização das Tecnologias de Informação e ' .
-                'de Comunicação na Educação.',
-            'jumbotronbtntext' => 'Conheça a COTED',
+            'jumbotrondesc' => 'lang:jumbotron_coted',
+            'jumbotronbtntext' => 'lang:jumbotron_cotedbtn',
             'jumbotronbtnlink' => 'https://utfpr.curitiba.br/coted/',
             // Footer.
-            'copyright_footer' => 'Copyright © 2017 - Desenvolvido por <a href="http://lmsace.com">LMSACE.com</a>. ' .
-                'Distribuído por ' .
-                '<a href="https://moodle.org">Moodle</a>',
-            'footnote' => '<p>O Portal Sophia é uma plataforma de Curso Online Aberto e Massivo (MOOC) que oferece cursos ' .
-                'de curta e média duração gratuitos, como alternativa de formação ao desenvolvimento rápido de ' .
-                'competências para o trabalho.</p>',
-            'footerbtitle2' => 'ACESSO RÁPIDO',
+            'copyright_footer' => 'lang:copyright_default',
+            'footnote' => 'lang:footer_about',
+            'footerbtitle2' => 'lang:footer_quicklinks',
             'infolink' => 'Portal UTFPR | http://portal.utfpr.edu.br/institucional' . "\n" .
                 'Portal COTED | https://utfpr.curitiba.br/coted' . "\n" .
-                'Termos de uso | https://sophia.ct.utfpr.edu.br/mod/page/view.php?id=1735' . "\n" .
-                'Política de Privacidade | https://sophia.ct.utfpr.edu.br/mod/page/view.php?id=1742' . "\n" .
-                'Verificar Certificado | https://sophia.ct.utfpr.edu.br/mod/customcert/verify_certificate.php',
+                'lang:link_terms | https://sophia.ct.utfpr.edu.br/mod/page/view.php?id=1735' . "\n" .
+                'lang:link_privacy | https://sophia.ct.utfpr.edu.br/mod/page/view.php?id=1742' . "\n" .
+                'lang:link_certificate | https://sophia.ct.utfpr.edu.br/mod/customcert/verify_certificate.php',
             'address' => 'Av. Sete de Setembro, 3165 - Rebouças CEP 80230-901 - Curitiba - PR - Brasil',
             'emailid' => 'portalsophia-ct@utfpr.edu.br',
             'phoneno' => '+55 (41) 3310-4545',
