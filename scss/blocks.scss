@@ -561,3 +561,27 @@
         }
     }
 }
+/* Course overview: cards with the size of the course cards of the home page */
+.block_myoverview .card-grid:not(.flex-nowrap) {
+    display: grid;
+    // Up to 4 columns, and fewer when they would be narrower than 240px.
+    --course-card-width: max(240px, calc((100% - 45px) / 4));
+    grid-template-columns: repeat(auto-fill, minmax(min(100%, var(--course-card-width)), 1fr));
+    // With the bottom margin of each column, there are 15px between the rows.
+    gap: 7px 15px;
+    margin: 0;
+    > .col {
+        width: auto;
+        max-width: none;
+        min-width: 0;
+        padding: 0;
+    }
+    .course-card .card-img-top {
+        height: 250px;
+        // Show the whole image, except for the generated pattern, which fills the card.
+        &:not([style*="data:image"]) {
+            background-size: contain;
+            background-repeat: no-repeat;
+        }
+    }
+}

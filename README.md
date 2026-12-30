@@ -11,6 +11,7 @@ A responsive Moodle theme based on Boost. This is a fork of [Academi](https://gi
 - **Portal Sophia defaults**: a new installation starts with the portal's colours, images and texts. The portal's style is part of the theme, so the **Custom CSS** field starts empty.
 - **Generated course images**: in the available and promoted courses, a course without an image shows the same pattern as in the dashboard.
 - **Course cards**: the available and promoted courses use the same card, with arrows and page buttons. The course name can be hidden in the **General** tab, with **Show the course name on the cards**. Courses without an image then show it over the generated image.
+- **Dashboard cards**: the course overview, in the dashboard and in **My courses**, uses the size of the home page cards.
 - **Login background**: upload an image in the **General** tab, with **Login page background image (left side)**. Without one, the image of the Boost theme is used.
 - **Automated tests** for Moodle 5.3, PHP 8.4 and MariaDB 11.4.
 
