@@ -297,14 +297,7 @@ class sitestats {
     protected static function count_modules(callable $filter): int {
         global $DB;
 
-        $ids = [];
-        foreach ($DB->get_records_menu('modules', ['visible' => 1], '', 'id, name') as $id => $name) {
-            // Subsections and question banks are stored as modules, but users do not see them as content.
-            $iscontent = $name !== 'subsection' && plugin_supports('mod', $name, FEATURE_CAN_DISPLAY, true);
-            if ($iscontent && $filter($name)) {
-                $ids[] = $id;
-            }
-        }
+        $ids = self::get_module_ids($filter);
         if (!$ids) {
             return 0;
         }
@@ -321,12 +314,32 @@ class sitestats {
     }
 
     /**
+     * Ids of the installed modules that users see as course content.
+     *
+     * @param callable $filter receives a module name and returns whether to include it.
+     * @return int[]
+     */
+    public static function get_module_ids(callable $filter): array {
+        global $DB;
+
+        $ids = [];
+        foreach ($DB->get_records_menu('modules', ['visible' => 1], '', 'id, name') as $id => $name) {
+            // Subsections and question banks are stored as modules, but users do not see them as content.
+            $iscontent = $name !== 'subsection' && plugin_supports('mod', $name, FEATURE_CAN_DISPLAY, true);
+            if ($iscontent && $filter($name)) {
+                $ids[] = $id;
+            }
+        }
+        return $ids;
+    }
+
+    /**
      * Whether a module is a resource (file, page, URL...) and not an activity.
      *
      * @param string $name module name.
      * @return bool
      */
-    protected static function is_resource(string $name): bool {
+    public static function is_resource(string $name): bool {
         return plugin_supports('mod', $name, FEATURE_MOD_ARCHETYPE, MOD_ARCHETYPE_OTHER) === MOD_ARCHETYPE_RESOURCE;
     }
 }

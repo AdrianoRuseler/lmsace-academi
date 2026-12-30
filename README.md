@@ -8,6 +8,7 @@ A responsive Moodle theme based on Boost. This is a fork of [Academi](https://gi
 
 - **Brazilian Portuguese translation** in `lang/pt_br`, with a variant for universities in `lang/pt_br_uni` that uses "disciplina" for course. It needs the `pt_br_uni` language pack, which takes all other strings from `pt_br`.
 - **Site statistics**: a front page block with numbers such as users, courses and activities. There are 29 statistics to choose from, and they can also be shown on the login page.
+- **Course statistics**: up to 6 numbers or dates, chosen from 19, shown over a course card when the pointer is on it.
 - **Portal Sophia defaults**: a new installation starts with the portal's colours, images and texts. The portal's style is part of the theme, so the **Custom CSS** field starts empty.
 - **Generated course images**: in the available and promoted courses, a course without an image shows the same pattern as in the dashboard.
 - **Course cards**: the available and promoted courses use the same card, with arrows and page buttons. The course name can be hidden in the **General** tab, with **Show the course name on the cards**. Courses without an image then show it over the generated image.
@@ -114,7 +115,8 @@ In the **Site statistics** tab you can:
 
 - turn the front page block on or off;
 - show the same numbers on the login page, in place of the default ones about Moodle;
-- choose which statistics to show.
+- choose which statistics to show;
+- choose up to 6 statistics of each course, shown when the pointer is over its card in the available and promoted courses.
 
 The numbers are updated every 10 minutes and are visible to everyone who can open these pages, even without logging in.
 

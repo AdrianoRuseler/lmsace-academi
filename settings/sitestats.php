@@ -67,4 +67,27 @@ $default = ['users' => 1, 'courses' => 1, 'activities' => 1];
 $choices = \theme_academi\sitestats::get_options();
 $setting = new admin_setting_configmulticheckbox($name, $title, $description, $default, $choices);
 $temp->add($setting);
+
+// Course statistics heading.
+$name = 'theme_academi_coursestatsheading';
+$heading = get_string('coursestatsheading', 'theme_academi');
+$information = '';
+$setting = new admin_setting_heading($name, $heading, $information);
+$temp->add($setting);
+
+// Statistics to show over the course cards.
+$name = 'theme_academi/coursestatsitems';
+$title = get_string('coursestatsitems', 'theme_academi');
+$description = get_string('coursestatsitems_desc', 'theme_academi', \theme_academi\coursestats::MAX);
+$default = ['students' => 1, 'completions' => 1, 'activities' => 1, 'resources' => 1];
+$choices = \theme_academi\coursestats::get_options();
+$setting = new \theme_academi\admin_setting_limitedcheckboxes(
+    $name,
+    $title,
+    $description,
+    $default,
+    $choices,
+    \theme_academi\coursestats::MAX
+);
+$temp->add($setting);
 $settings->add($temp);

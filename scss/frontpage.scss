@@ -1055,6 +1055,68 @@
             }
         }
     }
+    // Course statistics, over the image.
+    .course-card-stats {
+        margin: 0;
+        padding: 10px 14px;
+        display: flex;
+        flex-wrap: wrap;
+        align-content: space-evenly;
+        justify-content: center;
+        position: absolute;
+        inset: 0;
+        color: $white;
+        background: rgba($primary, .92);
+        opacity: 0;
+        transition: opacity .3s;
+        // Let clicks reach the link under it.
+        pointer-events: none;
+        .course-card-stat {
+            width: 50%;
+            padding: 0 4px;
+            display: flex;
+            flex-direction: column;
+            text-align: center;
+            font-size: 12px;
+            line-height: 1.2;
+            strong {
+                font-size: 16px;
+                white-space: nowrap;
+            }
+            i {
+                font-size: 14px;
+                color: $secondary;
+            }
+        }
+    }
+    .course-card-withstats {
+        .course-card-img:after {
+            content: none;
+        }
+        .course-card-name {
+            transition: opacity .3s;
+        }
+        // With the keyboard, too. Touch screens have no pointer to hover, and a tap opens the course.
+        &:has(a:focus-visible) .course-card-stats {
+            opacity: 1;
+        }
+        @media (any-hover: hover) {
+            &:hover .course-card-stats {
+                opacity: 1;
+            }
+        }
+    }
+    // The name would be over the statistics.
+    &.course-cards-nonames .course-card-withstats {
+        &:has(a:focus-visible) .course-card-name {
+            opacity: 0;
+        }
+        @media (any-hover: hover) {
+            &:hover .course-card-name {
+                opacity: 0;
+            }
+        }
+    }
     // Without names, only the courses with a generated image show it, as a label over the image.
     &.course-cards-nonames .course-card {
         position: relative;

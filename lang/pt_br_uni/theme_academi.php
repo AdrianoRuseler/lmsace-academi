@@ -28,8 +28,12 @@
 
 $string['availablecoursetype'] = 'Estilo de exibição das disciplinas disponíveis';
 $string['availablecoursetype_desc'] = 'Selecione um estilo de exibição para a lista de disciplinas disponíveis.';
+$string['cachedef_coursestats'] = 'Estatísticas dos cartões das disciplinas';
 $string['coursecardname'] = 'Exibir o nome da disciplina nos cartões';
 $string['coursecardname_desc'] = 'Exibe o nome abaixo da imagem de cada disciplina em Disciplinas disponíveis, no estilo carrossel, e em Disciplinas em destaque. Desative se as suas imagens já tiverem o nome da disciplina. Nesse caso, as disciplinas sem imagem mostram o nome sobre a imagem gerada.';
+$string['coursestatsheading'] = 'Estatísticas da disciplina';
+$string['coursestatsitems'] = 'Estatísticas sobre os cartões das disciplinas';
+$string['coursestatsitems_desc'] = 'Selecione até {$a} itens para exibir quando o mouse passar sobre um cartão de Disciplinas disponíveis, no estilo carrossel, ou de Disciplinas em destaque. Sem nada selecionado, os cartões não mudam. Os números ficam visíveis para todos que têm acesso à página inicial e são atualizados a cada 10 minutos. Em telas de toque eles não aparecem, porque o toque abre a disciplina.';
 $string['feature_certificatedesc'] = 'Todas as nossas disciplinas têm certificado emitido pela Universidade Tecnológica Federal do Paraná. Para verificar a autenticidade de um certificado basta acessar o menu "Verificar Certificado" no rodapé da página.';
 $string['feature_freedesc'] = 'O Sophia nasceu com o propósito de ampliar o acesso à educação de qualidade, ao produzir e disponibilizar conteúdo para profissionais e estudantes por meio de disciplinas online gratuitas em diversas áreas do conhecimento';
 $string['footer_about'] = '<p>O Portal Sophia é uma plataforma de Curso Online Aberto e Massivo (MOOC) que oferece disciplinas de curta e média duração gratuitas, como alternativa de formação ao desenvolvimento rápido de competências para o trabalho.</p>';
