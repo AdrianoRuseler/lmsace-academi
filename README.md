@@ -105,6 +105,18 @@ php admin/cli/purge_caches.php
 
 Your saved settings are kept.
 
+### Version numbers
+
+`version.php` follows the Moodle convention:
+
+| Field | Format | Example |
+|---|---|---|
+| `$plugin->version` | `YYYYMMDDXX`: date, and number of the change on that day, from 00 | `2026123000` |
+| `$plugin->release` | Name of the release | `v5.3` |
+| `$plugin->requires` | Minimum Moodle version | `2026100500` (Moodle 5.3) |
+
+The number must always go up, and each branch must have its own numbers. Every change that needs an upgrade or new caches increases it.
+
 ## Settings
 
 Open **Site administration > Appearance > Themes** and then the Academi settings. Each tab is described in [doc.md](doc.md).
