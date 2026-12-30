@@ -28,18 +28,32 @@
                 "link": "https://example.com/course/view.php?id=2",
                 "imgurl": "https://example.com/course.png",
                 "generatedimg": false,
-                "showname": true
+                "showname": true,
+                "hasstats": true,
+                "stats": [
+                    {"key": "students", "icon": "user-graduate", "label": "Students", "value": "25"}
+                ]
             }
         ]
     }
 }}
 <div class="course-cards{{#hidenames}} course-cards-nonames{{/hidenames}}">
     {{#courses}}
-        <div class="course-card">
+        <div class="course-card{{#hasstats}} course-card-withstats{{/hasstats}}">
             <div class="course-card-img">
                 <a href="{{link}}">
                     <img src="{{imgurl}}" alt="{{name}}"{{#generatedimg}} class="generated-img"{{/generatedimg}}>
                 </a>
+                {{#hasstats}}
+                    <ul class="course-card-stats list-unstyled">
+                        {{#stats}}
+                            <li class="course-card-stat">
+                                <strong><i class="fa fa-{{icon}}" aria-hidden="true"></i> {{value}}</strong>
+                                <span>{{label}}</span>
+                            </li>
+                        {{/stats}}
+                    </ul>
+                {{/hasstats}}
             </div>
             {{#showname}}
                 <div class="course-card-name">

@@ -442,6 +442,17 @@ Select the numbers to show:
 
 Everyone who can see the front page or the login page can see the selected numbers. They are cached and updated every 10 minutes.
 
+**Statistics over the course cards**
+
+Select up to 6 items to show when the pointer is over a card of the available courses (carousel style) or of the promoted courses:
+
+- Participants: participants, students, teachers, new enrolments (30 days), active (30 days), groups
+- Completion: completions, completion rate of the current students, badges
+- Content: sections, activities, resources, activities and resources, assignments, quizzes, forums, forum posts
+- Dates: start and end. A date that is not set is not shown.
+
+If nothing is selected, the cards do not change. The numbers are not shown on touch screens, where a tap opens the course.
+
 ## Jumbotron
 
 The Jumbotron block in the "Academi" theme offers a chance to create a powerful initial impact and communicate the core of your site or organization. Its central placement makes it an excellent space for delivering concise, compelling, and visually appealing information.

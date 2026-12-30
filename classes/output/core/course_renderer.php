@@ -89,7 +89,7 @@ class course_renderer extends \core_course_renderer {
                 $data[] = $this->available_coursebox($chelper, $course);
             }
             $content .= $this->render_template('availablecourses', [
-                'courses' => $data,
+                'courses' => $this->add_course_stats($data),
                 'hidenames' => !get_config('theme_academi', 'coursecardname'),
             ]);
             $content .= \html_writer::end_tag('div');
@@ -109,11 +109,27 @@ class course_renderer extends \core_course_renderer {
     public function available_coursebox(\coursecat_helper $chelper, $course) {
         // The template escapes the name.
         $data['name'] = $chelper->get_course_formatted_name($course, ['escape' => false]);
+        $data['id'] = (int) $course->id;
         $data['link'] = new \moodle_url('/course/view.php', ['id' => $course->id]);
         $data += $this->get_course_image($course);
         // Without the name, nothing would identify a course that only has a generated image.
         $data['showname'] = $data['generatedimg'] || get_config('theme_academi', 'coursecardname');
         return $data;
+    }
+
+    /**
+     * Add the statistics selected in the theme settings to the course cards.
+     *
+     * @param array[] $cards data from {@see self::available_coursebox()}.
+     * @return array[]
+     */
+    protected function add_course_stats(array $cards): array {
+        $stats = \theme_academi\coursestats::export_selected(array_column($cards, 'id'));
+        foreach ($cards as &$card) {
+            $card['stats'] = $stats[$card['id']];
+            $card['hasstats'] = !empty($card['stats']);
+        }
+        return $cards;
     }
 
     /**
@@ -229,7 +245,7 @@ class course_renderer extends \core_course_renderer {
             }
         }
         $template['coursestatus'] = !empty($featuredids) ? true : false;
-        $template['courses'] = $blocks;
+        $template['courses'] = $this->add_course_stats($blocks);
         $template['hidenames'] = !get_config('theme_academi', 'coursecardname');
         $template['promatedcourse'] = $pcoursestatus;
         $template['blockisempty'] = $blockisempty;
