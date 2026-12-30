@@ -1066,7 +1066,9 @@
         position: absolute;
         inset: 0;
         color: $white;
-        background: rgba($primary, .92);
+        // Keeps the text readable over the image when the background is lighter.
+        text-shadow: 0 1px 3px rgba($black, .7);
+        background: rgba($primary, $coursestatsopacity / 100%);
         opacity: 0;
         transition: opacity .3s;
         // Let clicks reach the link under it.

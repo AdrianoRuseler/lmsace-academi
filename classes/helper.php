@@ -83,6 +83,12 @@ class helper {
         $scss .= $fontsize ? '$fontsize:' . $fontsize . "px;" : "";
         $scss .= $footerbgopacity ? '$footerbgopacity:' . $footerbgopacity . ";\n" : "";
 
+        // It can be 0, for no background.
+        $statsopacity = get_config('theme_academi', 'coursestatsopacity');
+        if (is_numeric($statsopacity)) {
+            $scss .= '$coursestatsopacity:' . min(max((int) $statsopacity, 0), 100) . "%;\n";
+        }
+
         if (!empty($primary)) {
             $scss .= $primary30 ? '$primary_30:' . $primary30 . ";\n" : "";
             $scss .= $primary50 ? '$primary_50:' . $primary50 . ";\n" : "";
