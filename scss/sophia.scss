@@ -109,10 +109,3 @@
 #footer .footer-bottom a {
     color: $primary;
 }
-
-// Keep the cards on the left when there are fewer than the ones that fit. Slick 2 centres them.
-.available-courses .course-slider .slick-track,
-.promoted-courses .promatedcourse-slider .slick-track {
-    margin-left: 0;
-    margin-right: 0;
-}
