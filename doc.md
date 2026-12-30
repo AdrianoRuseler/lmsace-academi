@@ -147,7 +147,7 @@ Here, you can upload a background image for the Moodle inner page.
 
 **Login Background Image**
 
-Here, you can upload a background image for the login page.
+Here, you can upload a background image for the login page. The left side, with the welcome text, uses the default image of the Boost theme when there is no uploaded image.
 
 ![loginbg](https://github.com/lmsace/academi/assets/98076459/7021c0cb-8b3b-430c-995f-c8d7cbd611dd)
 

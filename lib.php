@@ -296,25 +296,13 @@ function theme_academi_get_pre_scss($theme) {
 function theme_academi_get_extra_scss($theme) {
     // Load the settings from the parent.
     $theme = theme_config::load('boost');
-    // Call the parent themes get_extra_scss function.
+    // The parent adds the login background: the uploaded image or, without one, its own image and the label of it.
     $extrascss = theme_boost_get_extra_scss($theme);
-
-    // Remove Boost login background and watermark.
-    $extrascss .= 'body.pagelayout-login #page .login-layout-left::after { display: none; }';
-
-    // Add our custom login background logic.
-    $loginbackgroundimageurl = $theme->setting_file_url('loginbackgroundimage', 'loginbackgroundimage');
-    if (!empty($loginbackgroundimageurl)) {
-        $customloginbg = 'body.pagelayout-login #page .login-layout-left { ';
-        $customloginbg .= "background-image: url('$loginbackgroundimageurl'); ";
-        $customloginbg .= "background-size: cover; background-position: center; position: relative;";
-        $customloginbg .= ' }';
-        $extrascss .= $customloginbg;
-    } else {
-        $emptyloginbg = 'body.pagelayout-login #page .login-layout-left { ';
-        $emptyloginbg .= 'background-image: none; background-size: none; background-position: initial; position: relative;';
-        $emptyloginbg .= ' }';
-        $extrascss .= $emptyloginbg;
+    // The left panel is as high as the page, so it does not need to follow the scroll.
+    $extrascss .= 'body.pagelayout-login #page .login-layout-left { position: relative; }';
+    // Moodle also runs the function of the parent with the settings of this theme, which adds the label of the default image.
+    if (!empty($theme->setting_file_url('loginbackgroundimage', 'loginbackgroundimage'))) {
+        $extrascss .= 'body.pagelayout-login #page .login-layout-left::after { content: none; }';
     }
 
     return $extrascss;
