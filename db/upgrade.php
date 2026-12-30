@@ -38,5 +38,13 @@ function xmldb_theme_academi_upgrade($oldversion) {
         upgrade_plugin_savepoint(true, 2026101712, 'theme', 'academi');
     }
 
+    if ($oldversion < 2026101722) {
+        // The default title was only in Portuguese. Use the one with translations, unless it was edited.
+        if (trim((string) get_config('theme_academi', 'promotedtitle')) === 'Cursos em Destaque') {
+            set_config('promotedtitle', 'lang:promotedtitledefault', 'theme_academi');
+        }
+        upgrade_plugin_savepoint(true, 2026101722, 'theme', 'academi');
+    }
+
     return true;
 }

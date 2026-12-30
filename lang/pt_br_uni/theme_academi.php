@@ -34,9 +34,8 @@ $string['learnanytimedesc'] = 'Aproveite nossas disciplinas on-line gratuitas, o
 $string['pcourses'] = 'Disciplinas em destaque';
 $string['pcoursesdesc'] = 'Informe os IDs das disciplinas em destaque separados por vírgulas. Deixe em branco para exibir todas as disciplinas visíveis.';
 $string['promotedcoursesheading'] = 'Disciplinas em destaque';
-$string['promotedtitledefault'] = 'DISCIPLINAS EM DESTAQUE';
-$string['promotedtitledesc'] = 'Informe o título do bloco Disciplinas em destaque,
-usando uma chave de idioma ou um texto. Por exemplo: lang:display ou Display';
+$string['promotedtitledefault'] = 'Disciplinas em Destaque';
+$string['promotedtitledesc'] = 'Título do bloco Disciplinas em destaque. O padrão, lang:promotedtitledefault, aparece no idioma de cada usuário. Você também pode escrever um texto próprio ou usar o filtro de conteúdo multilíngue para escrever um em cada idioma.';
 $string['sitestats_categories'] = 'Categorias de disciplinas';
 $string['sitestats_coursecompletions'] = 'Conclusões de disciplina';
 $string['sitestats_courses'] = 'Disciplinas';

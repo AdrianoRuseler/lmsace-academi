@@ -166,9 +166,8 @@ $string['primarycolor'] = 'Primary color';
 $string['primarycolor_desc'] = 'Select primary color for your brand ';
 $string['privacy:metadata'] = 'The academi theme does not store any personal data about any user.';
 $string['promotedcoursesheading'] = 'Promoted Courses';
-$string['promotedtitledefault'] = 'PROMOTED COURSES';
-$string['promotedtitledesc'] = 'Please give the Promoted courses block title,
-either language key or Text.For ex: lang:display or Display';
+$string['promotedtitledefault'] = 'Promoted Courses';
+$string['promotedtitledesc'] = 'Title of the promoted courses block. The default, lang:promotedtitledefault, is shown in the language of each user. You can also write your own text, or use the multi-language content filter to write one in each language.';
 $string['readmore'] = 'Read More';
 $string['region-side-post'] = 'Right';
 $string['region-side-pre'] = 'Left';

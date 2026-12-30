@@ -166,9 +166,8 @@ $string['primarycolor'] = 'Cor primária';
 $string['primarycolor_desc'] = 'Selecione a cor primária da sua marca ';
 $string['privacy:metadata'] = 'O tema Academi não armazena nenhum dado pessoal de nenhum usuário.';
 $string['promotedcoursesheading'] = 'Cursos em destaque';
-$string['promotedtitledefault'] = 'CURSOS EM DESTAQUE';
-$string['promotedtitledesc'] = 'Informe o título do bloco Cursos em destaque,
-usando uma chave de idioma ou um texto. Por exemplo: lang:display ou Display';
+$string['promotedtitledefault'] = 'Cursos em Destaque';
+$string['promotedtitledesc'] = 'Título do bloco Cursos em destaque. O padrão, lang:promotedtitledefault, aparece no idioma de cada usuário. Você também pode escrever um texto próprio ou usar o filtro de conteúdo multilíngue para escrever um em cada idioma.';
 $string['readmore'] = 'Leia mais';
 $string['region-side-post'] = 'Direita';
 $string['region-side-pre'] = 'Esquerda';

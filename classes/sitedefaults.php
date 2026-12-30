@@ -163,7 +163,7 @@ class sitedefaults {
             'slide8contFullwidth' => '',
             'slide8contentPosition' => 'topLeft',
             // Promoted courses.
-            'promotedtitle' => 'Cursos em Destaque',
+            'promotedtitle' => 'lang:promotedtitledefault',
             'promotedcoursedesc' => '',
             // Site features.
             'sitefblockstatus' => '1',
