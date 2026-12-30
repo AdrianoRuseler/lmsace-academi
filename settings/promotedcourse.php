@@ -47,7 +47,7 @@ $temp->add($setting);
 $name = 'theme_academi/promotedtitle';
 $title = get_string('title', 'theme_academi');
 $description = get_string('promotedtitledesc', 'theme_academi');
-$default = 'lang:promotedtitledefault';
+$default = 'lang:promoted_title';
 $setting = new admin_setting_configtext($name, $title, $description, $default);
 $temp->add($setting);
 
